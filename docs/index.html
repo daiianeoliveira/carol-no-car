@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="govbr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carol no CAR</title>
+<meta name="claude:search" content="Demonstração, no azul e nos botões do padrão visual do governo, de uma assistente que lê avisos do Cadastro Ambiental Rural em voz alta para quem tem pouca leitura. O aviso chega no celular, e a pessoa escolhe: conversar com a Carol num WhatsApp simulado, com áudio e botões numerados, ou abrir o sistema, com entrada gov.br simulada, mapa aéreo e uma pergunta por tela. As duas partes continuam do mesmo ponto. Protótipo acessível, parecido com um assistente de voz ou um guia passo a passo.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--yel:#ffd75e;color-scheme:light dark;--bg:light-dark(#fffdf8,#141d18);--card:light-dark(#fff,#1e2a23);--ink:light-dark(#33231b,#f7f0e3);--soft:light-dark(#5f4c40,#d3c6b2);--line:light-dark(#dccdb2,#48523f);--verde:light-dark(#1d5c43,#94d8b4);--on:light-dark(#fff,#10261b);--topo:#1d5c43;--palha:light-dark(#f2dfba,#3b3222);--gov:light-dark(#1351b4,#9bc0ff);--ongov:light-dark(#fff,#071d41);--hdbg:light-dark(#fff,#0c326f);--hdink:light-dark(#1351b4,#fff);--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.contraste{color-scheme:dark;--bg:#000;--card:#000;--ink:#fff;--soft:#fff;--line:#fff;--verde:#ffe600;--on:#000;--topo:#000;--palha:#000;--gov:#ffe600;--ongov:#000;--hdbg:#000;--hdink:#fff}
+:root.grande{--fs:24px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--fs)/1.5 "Atkinson Hyperlegible",Raleway,Verdana,sans-serif;font-feature-settings:"lnum","tnum";overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:1.4em;line-height:1.2;font-weight:800}h3{font-size:1.08em;line-height:1.3;font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid #b35c00;outline-offset:2px;box-shadow:0 0 0 8px #fff}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:10px 18px;border-radius:18px;border:2px solid var(--verde);background:var(--verde);color:var(--on);font-weight:700;line-height:1.2}
+.ic::before{content:"";flex:none;width:30px;height:30px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.som{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9z'/%3E%3Cpath d='M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.mic{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='8.5' y='2' width='7' height='12' rx='3.5'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.vol{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H5M11 5l-7 7 7 7' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.aju{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='4.5'/%3E%3Cpath d='M3 22a9 9 0 0 1 18 0z'/%3E%3C/svg%3E")}
+.b.o{background:none;color:var(--verde)}.b:disabled{opacity:.5;cursor:default}
+.s{font-size:max(18px,.86em);color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--hdbg);color:var(--hdink);padding:0 16px;border-bottom:4px solid var(--gov)}.contraste .top{border-color:#fff}
+.top>div:first-child{padding:12px 0}.top>div{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.top h1{font-size:22px;font-weight:800;line-height:1.1}.top p{font-size:18px;color:var(--hdink)}
+#bAj{flex:none;min-height:48px;padding:0 20px;border:2px solid var(--hdink);border-radius:100em;background:none;color:var(--hdink);font-size:18px;font-weight:700}
+.aj{padding:8px 0 24px!important;display:grid!important;gap:16px!important;justify-content:stretch!important}.aj[hidden]{display:none!important}
+.aj button{min-height:64px;padding:10px 24px;border:2px solid var(--hdink);border-radius:32px;background:none;color:var(--hdink);font-size:18px;font-weight:700;text-align:left}
+.aj button[aria-pressed=true]{background:var(--hdink);color:var(--hdbg)}.aj button[aria-pressed=true]::after{content:" (ligado)"}
+.palco{max-width:480px;margin:0 auto}
+.gv{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:10px 24px;border-radius:100em;border:2px solid var(--gov);background:var(--gov);color:var(--ongov);font-weight:700;line-height:1.2}.gv.o{background:none;color:var(--gov)}.gv.o[aria-pressed=true]{background:var(--gov);color:var(--ongov)}
+.entra{flex:1;padding:24px 16px 32px;display:grid;gap:22px;align-content:start}
+.op[data-ic]::after{content:attr(data-ic);margin-left:auto;flex:none;font-size:1.5em;font-weight:800;color:var(--verde)}
+.mais>*:not(summary){margin-top:16px}
+.termos{margin:0;padding:18px 18px 18px 40px;display:grid;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;font-weight:600;line-height:1.35}
+.noti{margin:0 16px 16px;padding:14px 16px;display:grid;gap:4px;border-radius:18px;background:var(--card);border:2px solid var(--gov);border-left-width:10px}.noti small{font-size:18px;color:var(--soft)}
+.zap{padding:16px;display:grid;gap:12px}.bal{background:light-dark(#dcf8c6,#1f3d2b);border-radius:4px 16px 16px 16px;padding:12px 14px;font-weight:600;max-width:90%}.contraste .bal{background:#000;border:1px solid #fff}
+.col{display:none}.col.on{display:block}
+.tela{min-height:calc(100vh - 80px);display:flex;flex-direction:column;border-inline:1px solid var(--line)}
+@media(max-width:480px){.tela{border:0}}
+.fala{font-size:1.32em;line-height:1.35;font-weight:700}.fala .r,.m .r{opacity:0}
+.fala.d .t::after,.m .d .t::after{content:"";display:inline-block;width:3px;height:1em;margin-left:2px;vertical-align:-.12em;background:var(--verde);animation:pisca .8s steps(1) infinite}@keyframes pisca{50%{opacity:0}}
+</style>
+<header class="top">
+  <div><span><h1 id="topoT">Avisos do CAR</h1><p id="topoP">Demonstração, não é oficial</p></span><button id="bAj" aria-expanded="false" aria-controls="aj">Ajustes</button></div>
+  <div class="aj" id="aj" hidden>
+    <button id="ritmo" data-voz="liga" aria-pressed="false">Modo rápido, sem voz</button>
+    <button id="fCalma" aria-pressed="false">Falar mais devagar</button>
+    <button id="troca" hidden>Trocar a voz da Carol</button>
+    <button id="fLetra" aria-pressed="false">Letra maior</button>
+    <button id="fContraste" aria-pressed="false">Mais contraste</button>
+    <button data-como>Como funciona</button>
+    <button id="fRede" aria-pressed="false">Testar sem internet</button>
+    <button id="fVis" aria-pressed="false">Ver o visual anterior</button>
+    <button id="nomeA" hidden>Mudar o meu nome</button>
+    <button id="tira" hidden>Sair do gov.br neste celular</button>
+    <button data-zero>Começar a demonstração de novo</button>
+    <p id="qual"></p>
+    <p>A Carol usa o desenho do sítio, os avisos e as suas respostas, só para explicar os avisos. Ela nunca pede senha nem pagamento.</p>
+    <p>Imagem aérea: Otacílio Paz, via OpenAerialMap, licença CC BY 4.0. Voz gravada com o modelo aberto Kokoro (Apache 2.0). Foto cortada e retocada nas falhas. O lugar é real; os avisos, os nomes e os limites são exemplos.</p>
+    <p>Projeto para o InovaCAR, ainda não ligado ao Sicar nem ao WhatsApp. As respostas não são enviadas. O visual segue as cores e os botões do Design System gov.br, sem marca oficial.</p>
+  </div>
+</header>
+<main class="palco">
+
+<style>
+.cab{padding:18px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.av{flex:none;width:96px;height:96px;border-radius:50%;background:#f4f2ea;color:#1d5c43;border:4px solid #fff;display:grid;place-items:center;font-weight:800;font-size:40px;}
+.av img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}.falando .av{border-color:#f08c00}
+.av.p{border-width:2px;width:76px;height:76px}
+</style>
+<style>
+.abre{margin:0;flex:1;border:0;background:var(--palha);padding:32px 20px;display:grid;gap:26px;place-content:center;justify-items:center;text-align:center;line-height:1.25;font-size:1.45em}.abre .av{width:220px;height:220px;border-width:8px;font-size:80px}
+.abre .b{width:auto;padding:16px 28px;min-height:72px;font-size:.9em}
+html{scroll-padding:150px 0 24px}#guia .faixa{position:sticky;top:0;z-index:4}.faixa{background:var(--palha);padding:14px 16px;display:flex;align-items:center;gap:20px}.contraste .faixa,.contraste .abre{border-bottom:2px solid #fff}.faixa .b{flex:1;width:auto;min-height:72px;background:var(--card)}
+.lendo{outline:6px solid #b35c00!important;outline-offset:3px;border-radius:18px}
+.conv{padding:24px 16px 32px;display:grid;gap:28px}
+.m.dots{display:flex;gap:5px;padding:16px!important}.dots i{width:9px;height:9px;border-radius:50%;background:var(--soft);animation:sobe 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes sobe{50%{transform:translateY(-5px)}}
+</style>
+<section class="col on" id="cel" aria-label="Tela do celular com o aviso">
+  <div class="tela"><div class="cel">
+    <h2 id="celT" data-ler="">Chegou um aviso do CAR</h2>
+    <p id="celP" data-ler="">É o mesmo aviso nos dois lugares. Onde quer abrir?</p>
+    <button class="chega" data-wa data-ler="Um, conversar no WhatsApp."><i>1</i><b>WhatsApp</b><span id="celZ"></span><u>Conversar com a Carol</u></button>
+    <button class="chega g" data-sis data-ler="Dois, abrir o Meu Imóvel Rural."><i>2</i><b>Meu Imóvel Rural</b><span id="celM"></span><u>Abrir o sistema</u></button>
+    <button class="b o ic som" data-celler>Ouvir</button>
+    <p class="s">Simulação: nenhuma mensagem é enviada de verdade.</p>
+  </div></div>
+</section>
+<section class="col" id="mir" aria-label="Meu Imóvel Rural">
+  <div class="tela">
+    <div class="cab"><div><p class="s">Seu imóvel</p><h2>Sítio Água Clara</h2><p class="s" id="dono" hidden>No nome de Antônio Pereira</p></div><button class="gv o" id="fLetra2" aria-pressed="false" style="width:auto;flex:none">Letra maior</button></div>
+    <p class="segue" id="segue" hidden></p>
+    <div class="entra" id="entra"><h2>Entrar com a Carol</h2><ul class="termos"><li>A Carol lê os avisos do CAR em voz alta e explica.</li><li>Os seus dados ficam no CAR oficial.</li><li>Ela nunca pede senha nem pagamento.</li><li>Isto é uma demonstração.</li></ul><button class="gv o ic som" data-termos>Ouvir os termos</button><button class="gv ic aju" data-gov>Aceito e entro com gov.br</button><p class="s" id="entraMsg" aria-live="polite">Demonstração: entrada de faz de conta. Não pede CPF nem senha.</p></div>
+    <div class="noti" id="noti" hidden role="status"><b>Aviso novo do CAR</b><span id="notiTx"></span><small>Notificação no aplicativo (demonstração)</small></div>
+    <button class="abre" id="abre" hidden><span class="av"></span><span><b id="abreT">A Carol tem avisos sobre o seu sítio</b></span><span class="b ic som">Toque para ouvir</span></button>
+    <div class="zap" id="zap" hidden><p class="s">Também chega no WhatsApp (demonstração)</p><p class="bal" id="zapTx"></p><button class="b o" data-wa>Continuar no WhatsApp</button><p class="s">O envio de verdade viria pela integração oficial.</p></div>
+  </div>
+</section>
+
+<style>
+.wtop{position:sticky;top:0;z-index:4;background:light-dark(#33231b,#2a1d16);color:#fff;padding:10px 14px;display:flex;gap:14px;align-items:center}
+.wtop p{line-height:1.25}.contraste .wtop{background:#000;border-bottom:1px solid #fff}
+.chat{flex:1;background:var(--palha);padding:14px;display:flex;flex-direction:column;gap:10px;}.contraste .chat{background:#000}
+.m{align-self:flex-start;max-width:90%;background:var(--card);border-radius:4px 16px 16px 16px;padding:12px 14px;display:grid;gap:10px;white-space:pre-line}
+.contraste .m{border:1px solid #fff}
+.m.eu{align-self:flex-end;background:light-dark(#d3ead9,#2a5a40);border-radius:16px 4px 16px 16px}
+.m button{min-height:64px;margin-top:6px;border:2px solid var(--verde);border-radius:18px;background:none;color:var(--verde);font-weight:700;padding:10px 16px}.m button[data-resolve]{background:var(--verde);color:var(--on)}
+.rap{padding:20px 16px 24px;display:grid;gap:16px;border-top:1px solid var(--line)}
+.rap button{min-height:64px;border:2px solid var(--verde);color:var(--verde);background:none;border-radius:18px;padding:10px 18px;font-weight:700;text-align:left;line-height:1.2}
+/* conversa */
+#chat{padding:16px 12px 32px;gap:14px}.m{max-width:96%;font-weight:600;line-height:1.4}.m.foto{width:100%;max-width:100%}
+.m .mapa{margin:0}.m .mapa svg{border-radius:12px}.m .perto g{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}.m [data-tipo=divisa] .perto g:first-child{transform:translate(4px,115px) scale(1.12)}
+.m .aud{display:flex;align-items:center;gap:14px;width:100%;min-width:230px;min-height:68px;margin:0;padding:8px 16px 8px 8px;border-radius:100em;text-align:left}
+.aud::before{content:"";flex:none;width:52px;height:52px;border-radius:50%;background:var(--verde);-webkit-mask:var(--p) center/contain no-repeat;mask:var(--p) center/contain no-repeat;--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath fill-rule='evenodd' d='M26 0a26 26 0 1 0 0 52a26 26 0 0 0 0-52zM20 14l19 12l-19 12z'/%3E%3C/svg%3E")}
+.aud.on::before{--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath fill-rule='evenodd' d='M26 0a26 26 0 1 0 0 52a26 26 0 0 0 0-52zM17 15h6v22h-6zM29 15h6v22h-6z'/%3E%3C/svg%3E")}
+.esc{display:grid;gap:12px;width:96%}.esc button{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 14px;border:2px solid var(--verde);border-radius:18px;background:var(--card);font-size:1.1em;font-weight:700;line-height:1.2;text-align:left}
+.esc button::before{content:attr(data-n);flex:none;width:46px;height:46px;border-radius:50%;background:var(--verde);color:var(--on);display:grid;place-items:center;font-weight:800}
+.tempo{align-self:stretch;min-height:60px;padding:10px 16px;border:2px dashed var(--soft);border-radius:18px;background:none;color:var(--ink);font-weight:600;line-height:1.25}
+.contraste .tempo,.contraste .esc button{border-color:#fff}
+.dia{align-self:center;padding:6px 16px;border-radius:100em;background:var(--card);border:1px solid var(--line);font-size:18px;color:var(--soft);text-align:center}
+.cel{flex:1;padding:24px 16px 32px;display:grid;gap:20px;align-content:start}
+.chega{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;width:100%;padding:18px 16px;border:2px solid var(--verde);border-radius:18px;background:var(--card);text-align:left;font-weight:600;line-height:1.3}
+.chega.g{border-color:var(--gov)}.chega i{grid-row:span 3;width:54px;height:54px;border-radius:50%;background:var(--verde);color:var(--on);display:grid;place-items:center;font-style:normal;font-size:1.2em;font-weight:800}.chega.g i{background:var(--gov);color:var(--ongov)}
+.chega b{font-size:1.15em}.chega u{margin-top:8px;text-decoration:none;font-weight:700;color:var(--verde)}.chega.g u{color:var(--gov)}
+.segue{margin:0 16px;padding:16px 18px;border-radius:18px;background:var(--palha);font-weight:600;line-height:1.35}.contraste .segue{border:2px solid #fff}
+</style>
+<section class="col" id="wa" aria-label="Conversa simulada no WhatsApp">
+  <div class="tela">
+    <div class="wtop"><span class="av p"></span><p><b>Carol do CAR</b><br><span style="font-size:18px"><span id="waSt">Conversa simulada</span></span></p></div>
+    <div class="chat" id="chat" aria-live="polite" tabindex="0" aria-label="Conversa"></div>
+    <div class="rap"><button data-cel>Sair do WhatsApp</button></div>
+  </div>
+</section>
+
+<style>
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 18px;background:var(--palha)}.prog i{background:var(--card)!important}.prog i.f{background:var(--verde)!important}.prog i{height:8px;border-radius:4px;background:var(--line)}.prog i.f{background:var(--verde)}
+.passo{padding:24px 16px 32px;display:grid;gap:28px;flex:1;align-content:start}
+.mapa svg{display:block;width:100%;height:auto;border-radius:18px;background:#eadecb}.mapa .b{margin-top:14px;min-height:64px}.mapa .s{margin-top:10px;font-size:18px}
+.mapa .longe,.mapa .perto{transition:opacity .4s}.mapa.z .longe,.mapa:not(.z) .perto{opacity:0}
+.lup{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14M15.5 15.5L22 22' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.etapas{list-style:none;margin:0;padding:18px;display:grid;gap:0;background:var(--card);border:2px solid var(--line);border-radius:18px;counter-reset:e}
+.etapas li{counter-increment:e;position:relative;display:flex;gap:16px;align-items:flex-start;padding-bottom:22px;font-weight:600;line-height:1.3}.etapas li:last-child{padding-bottom:0}
+.etapas li::before{content:counter(e);flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800;z-index:1}
+.etapas li:not(:last-child)::after{content:"";position:absolute;left:20px;top:44px;bottom:0;width:4px;background:var(--line)}
+.etapas span{padding-top:8px}.etapas small{display:block;font-size:max(18px,.8em);color:var(--soft)}
+.etapas .ok::before{content:"\2713";background:var(--verde);border-color:var(--verde);color:var(--on)}.etapas .ok::after{background:var(--verde)!important}
+.etapas .ja{font-weight:800}.etapas .ja::before{border-color:#f08c00;background:#f08c00;color:#1b1b1b}
+.papel{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--card);display:grid;gap:8px}.papel p{line-height:1.45}.papel.claro{border-color:var(--verde)}.papel.claro p{font-weight:700}
+.dica{padding:18px;border-radius:18px;background:var(--palha);font-weight:600;line-height:1.4}
+.ops{display:grid;gap:22px;counter-reset:n}
+.op{counter-increment:n;display:flex;align-items:center;gap:16px;width:100%;min-height:88px;font-size:1.15em;border:2px solid var(--verde);border-radius:18px;background:var(--card);padding:12px 16px;text-align:left;font-weight:700;line-height:1.25}
+.op small{display:block;font-size:max(18px,.76em);font-weight:500;color:var(--soft);margin-top:4px}.op[data-ok]{border-color:var(--line)}.op[data-ok]::before{content:"\2713"!important}
+.op::before{content:counter(n);flex:none;width:54px;height:54px;border-radius:50%;background:var(--verde);color:var(--on);display:grid;place-items:center;font-size:1.2em;font-weight:800}
+.passo>.b,.file .b{min-height:80px;font-size:1.15em}.mic.on{background:#f08c00;color:#1b1b1b;border-color:#f08c00}
+.duo{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--verde);border-radius:18px;overflow:hidden}.duo button{min-height:60px;border:0;background:none;color:var(--verde);font-weight:700;line-height:1.15}.duo button[aria-pressed=true]{background:var(--verde);color:var(--on)}
+.nav{display:grid;gap:22px;padding:24px 16px 32px;border-top:1px solid var(--line)}
+.duas{display:grid;gap:22px}.nav .b{min-height:72px}.nav .q{border-color:var(--line);color:var(--ink)}.duas .b{padding:10px;border-color:var(--line);color:var(--ink)}
+.rede{background:var(--yel);color:#1b1b1b;padding:10px 16px;font-weight:700;font-size:.9em}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}.fotos img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.file:focus-within{outline:4px solid #c2850c;border-radius:28px}
+.confere{list-style:none;margin:0;padding:18px;display:grid;gap:16px;background:var(--card);border:2px solid var(--verde);border-radius:18px}.confere li{display:flex;gap:14px;align-items:center;font-weight:700;line-height:1.3}.confere li::before{content:"\2713";flex:none;width:40px;height:40px;border-radius:50%;background:var(--verde);color:var(--on);display:grid;place-items:center;font-weight:800}
+.campo{display:grid;gap:8px;font-weight:700}.campo input{min-height:64px;padding:10px 16px;border:2px solid var(--verde);border-radius:18px;background:var(--card);font-size:1.1em}
+.mexe svg{touch-action:none}.pt{cursor:grab}.pt:focus-visible{outline:none}.pt:focus-visible .pv{stroke:#000;stroke-width:8}
+details summary{min-height:56px;display:flex;align-items:center;color:var(--verde);font-weight:700;cursor:pointer}
+</style>
+<section class="col" id="guia" aria-label="Resolver com a Carol">
+  <div class="tela">
+    <p class="rede" id="rede" hidden role="status">Sem internet. Pode continuar: a resposta fica guardada no celular.</p>
+    <div class="faixa" id="faixa"><span class="av"></span><button class="b o ic som" id="ler2" data-voz="ler">Ouvir de novo</button></div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="passo" id="passo"></div>
+    <div class="nav" id="nav"></div>
+  </div>
+</section>
+<style>
+/* Visual no Padrão Digital de Governo: cores, fonte, botões em pílula e foco tracejado do Design System gov.br 3.7.0. Letra e botões maiores que o padrão, de propósito. */
+:root.govbr:not(.contraste){--bg:light-dark(#fff,#071d41);--card:light-dark(#fff,#0c326f);--ink:light-dark(#333,#fff);--soft:light-dark(#555,#d4e5ff);--line:light-dark(#ccc,#5992ed);--verde:light-dark(#1351b4,#c5d4eb);--on:light-dark(#fff,#071d41);--palha:light-dark(#edf5ff,#0c326f);--gov:light-dark(#1351b4,#c5d4eb);--ongov:light-dark(#fff,#071d41);--hdbg:light-dark(#fff,#071d41);--hdink:light-dark(#1351b4,#fff);--yel:#ffcd07}
+.govbr body{font-family:Rawline,Raleway,sans-serif}.govbr h1,.govbr h2,.govbr .fala{font-weight:700}
+.govbr :focus-visible{outline:4px dashed #c2850c;outline-offset:4px;box-shadow:none}
+.govbr .b,.govbr .m button,.govbr .rap button{border-radius:100em}.govbr .b,.govbr .gv,.govbr .op,.govbr .esc button{font-weight:600}
+.govbr:not(.contraste) .top{border-bottom:0;box-shadow:0 1px 6px #00000029;position:relative;z-index:5}
+.govbr .op,.govbr .esc button,.govbr .chega,.govbr .termos,.govbr .etapas,.govbr .papel,.govbr .confere,.govbr .campo input,.govbr .noti,.govbr .dica,.govbr .segue,.govbr .mapa svg,.govbr .tempo{border-radius:8px}
+.govbr:not(.contraste) :is(.op,.esc button,.chega){box-shadow:0 1px 6px #00000029}
+.govbr:not(.contraste) :is(.termos,.etapas,.papel){border-width:1px;box-shadow:0 1px 6px #00000029}
+.govbr:not(.contraste) :is(.dica,.segue){border-left:6px solid light-dark(#155bcb,#adcdff)}
+.govbr:not(.contraste) .etapas .ok::before{background:light-dark(#168821,#b7f5bd);border-color:light-dark(#168821,#b7f5bd);color:light-dark(#fff,#071d41)}.govbr:not(.contraste) .etapas .ok::after{background:light-dark(#168821,#b7f5bd)!important}
+.govbr:not(.contraste) .etapas .ja::before{background:#ffcd07;border-color:#ffcd07;color:#333}
+.govbr:not(.contraste) .wtop{background:#071d41}.govbr:not(.contraste) .chat{background:light-dark(#f0f0f0,#071d41)}.govbr:not(.contraste) .m{box-shadow:0 1px 3px #00000029;border-radius:2px 8px 8px 8px}
+.govbr:not(.contraste) .m.eu{background:light-dark(#d4e5ff,#155bcb);border-radius:8px 2px 8px 8px}.govbr:not(.contraste) .bal{background:light-dark(#edf5ff,#0c326f);border-radius:2px 8px 8px 8px}
+.govbr:not(.contraste) .mapa rect{fill:#071d41}.govbr:not(.contraste) .falando .av,.govbr.falando:not(.contraste) .av{border-color:#ffcd07}
+.govbr .abre .av{border-color:#fff}
+</style>
+</main>
+
+<script src="conversa.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,all=(q,f)=>document.querySelectorAll(q).forEach(f);
+const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const br=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
+
+/* ---------- Carol: imagem parada, para a atenção ficar na terra ---------- */
+all('.av',a=>a.innerHTML='<img src="carol-avatar.jpg" alt="">');
+let falando=false;
+const fala_=v=>{falando=v;root.classList.toggle('falando',v)};
+
+/* ---------- voz e digitação ---------- */
+const synth=window.speechSynthesis,VOZES=['rounded','buttery','airy','glassy'];
+let voz=guarda('carol-ritmo')!=='rapido',nVoz=+guarda('carol-voz')||0,tts=null,dita=null,buscando=true,uso='',vez=0,corrida=0,relogio=0,dig=null,mpc=55,linha=-1,atual=[],preso=null;
+const boa=v=>/natural|neural|enhanced|premium|melhorad/i.test(v.name)?3:/google|francisca|thalita|luciana/i.test(v.name)?2:1;
+const doAparelho=()=>synth?synth.getVoices().filter(v=>/pt.BR/i.test(v.lang)).sort((a,b)=>boa(b)-boa(a)):[];
+const mostraVoz=()=>{const n=tts?VOZES.length:uso==='gravada'||!uso?0:doAparelho().length;$('troca').hidden=n<2;$('troca').textContent=`Trocar a voz da Carol (${nVoz%(n||1)+1} de ${n})`;$('qual').textContent=uso?'Voz em uso: '+uso+'.':''};
+const pinta=(el,t,n)=>{el.innerHTML='<span class="t"></span><span class="r"></span>';el.children[0].textContent=t.slice(0,n);el.children[1].textContent=t.slice(n);el.classList.toggle('d',n<t.length)};
+const marca=el=>{all('.lendo',x=>x.classList.remove('lendo'));if(!el)all('.aud.on',x=>{x.classList.remove('on');x.lastChild.textContent='Ouvir'});if(el&&el.isConnected){el.classList.add('lendo');el.scrollIntoView({block:'nearest',behavior:parado?'auto':'smooth'})}};
+const peso=c=>/[.?!:]/.test(c)?8:c===','?4:1;
+const relo=d=>{if(dig!==d||d.pronto)return;const lim=Math.min(d.teto,(d.ms+performance.now()-d.em)/mpc);let n=d.n;while(n<d.t.length&&d.soma[n]<=lim)n++;if(n!==d.n){d.n=n;pinta(d.el,d.t,n)}if(n>=d.t.length)clearInterval(relogio)};
+const parte=d=>{if(!d||dig!==d||d.pronto||d.em)return;d.em=performance.now();clearInterval(relogio);relogio=setInterval(()=>relo(d),40)};
+const completa=(d,aprende)=>{if(!d||dig!==d||d.pronto)return;if(aprende&&d.ouvido>800)mpc=Math.min(110,Math.max(30,d.ouvido/d.soma.at(-1)));d.pronto=true;clearInterval(relogio);pinta(d.el,d.t,d.t.length)};
+// "vaiFalar" evita mandar parar a voz natural logo antes de uma fala nova: era isso que cortava frases.
+const calar=vaiFalar=>{completa(dig);vez++;corrida++;clearInterval(relogio);marca();fala_(false);som.pause();synth&&synth.cancel();if(tts&&!vaiFalar)try{tts.stop()}catch{}};
+const acabou=id=>{if(id===vez){completa(dig);marca();fala_(false)}};
+// Voz do aparelho: uma frase curta por vez, porque alguns navegadores cortam textos longos.
+const noAparelho=(L,id)=>{const d=dig;if(!synth){parte(d);return}const D=doAparelho(),v=D[nVoz%(D.length||1)];uso='do aparelho'+(v?`, ${v.name}`:'');mostraVoz();
+ const P=[];L.forEach(l=>{let o=0;(l.text.match(/.+?(?:[.!?]+(?=\s|$)\s*|$)/g)||[l.text]).forEach((x,j,a)=>{P.push({x,l,de:o,ate:o+x.length,fimL:j===a.length-1});o+=x.length})});let i=0;
+ const prox=()=>{if(id!==vez)return;if(i>=P.length)return acabou(id);const p=P[i++],u=new SpeechSynthesisUtterance(p.x.trim());let foi=false;preso=u;u.lang='pt-BR';u.rate=calmo?.8:.95;if(v)u.voice=v;const tit=!p.l.el&&d&&p.l===L[0]&&L[0].text===d.t;
+  const fim=()=>{if(foi)return;foi=true;clearTimeout(g);if(tit&&p.fimL&&id===vez)completa(d);prox()};
+  u.onstart=()=>{if(id!==vez)return;fala_(true);marca(p.l.el);if(tit){d.teto=d.soma[p.ate-1];d.ms=(d.soma[p.de-1]||0)*mpc;if(d.em)d.em=performance.now();else parte(d)}};
+  u.onend=fim;u.onerror=fim;const g=setTimeout(fim,4000+p.x.length*140);synth.resume();synth.speak(u)};setTimeout(prox,150)};
+// Voz natural: se parar no meio, retoma do trecho que faltou.
+const natural=(L,id,de=0,tent=0)=>{const eu=++corrida,ini=performance.now(),meu=()=>id===vez&&eu===corrida;atual=L;linha=de-1;uso='natural';mostraVoz();
+ const segue=(k,msg)=>{if(k>=L.length)return acabou(id);if(tent<3)setTimeout(()=>{if(meu())natural(L,id,k,tent+1)},300);else noAparelho(L.slice(k),id)};
+ setTimeout(()=>{if(meu()&&linha<de){corrida++;try{tts.stop()}catch{}noAparelho(L.slice(de),id)}},9000);
+ tts.speak(L.slice(de).map((l,i)=>({text:l.text,id:String(i+de)})),{language:'pt-BR',voice:VOZES[nVoz%4],rate:calmo?.8:.95}).then(()=>setTimeout(()=>{if(meu())linha>=0&&linha<L.length-1?segue(linha+1):acabou(id)},250)).catch(e=>{if(!meu())return;const c=e?.code||'';if(c==='not_granted'){tts=null;return noAparelho(L.slice(Math.max(de,linha)),id)}
+  if(c==='viewer_stopped'&&performance.now()-ini>1500)return acabou(id);/stop|replac|cancel|interrupt/.test(c)?segue(Math.max(de,linha)):noAparelho(L.slice(Math.max(de,linha)),id)})};
+// Voz gravada: um arquivo por fala, igual em qualquer aparelho e sem internet. Para trocar por outra voz, basta trocar os arquivos da pasta voz.
+const GRAVADAS={};
+const som=new Audio();som.preload='auto';let calmo=guarda('carol-calma')==='1';
+const gravada=(L,id)=>{const d=dig,eu=++corrida,meu=()=>id===vez&&eu===corrida;let i=0;uso='gravada';mostraVoz();
+ const cai=()=>{if(meu())noAparelho(L.slice(i),id)};
+ const toca=()=>{if(!meu())return;if(i>=L.length)return acabou(id);const l=L[i];som.src='voz/'+String(GRAVADAS[l.text]).padStart(3,'0')+'.mp3';som.defaultPlaybackRate=som.playbackRate=calmo?.82:1;som.play().catch(e=>{if(e.name!=='AbortError')cai()})};
+ const acerta=()=>{if(i===0&&d&&!d.pronto&&som.duration){const r=som.playbackRate;mpc=(som.duration-.34)*1000/r/d.soma.at(-1);d.ms=Math.max(0,som.currentTime-.12)*1000/r;if(d.em)d.em=performance.now();else parte(d)}};
+ som.onplaying=()=>{if(!meu())return;fala_(true);marca(L[i].el);acerta()};som.ontimeupdate=()=>{if(meu()&&!som.paused)acerta()};
+ som.onended=()=>{if(!meu())return;if(i===0)completa(d);i++;toca()};som.onerror=cai;toca()};
+const le=(L,id)=>{const G=L.every(l=>l.text in GRAVADAS);if(!window.claude?.use&&G)return gravada(L,id);if(!tts&&buscando&&!S.off){Promise.race([procura,new Promise(r=>setTimeout(r,4000))]).then(()=>{buscando=false;if(id===vez)le(L,id)});return}tts&&!S.off?natural(L,id):G?gravada(L,id):noAparelho(L,id)};
+// Tudo o que a Carol lê depois da fala: desenho, opções e botões, na ordem da tela.
+const leituras=c=>[...c.querySelectorAll('[data-ler]')].filter(e=>e.dataset.ler&&e.offsetParent).map(e=>({el:e,text:e.dataset.ler}));
+const falaTela=(x,on)=>{if(!x.v)return diz($('tit'),x.t,on,$('guia'));calar(on);const id=vez;dig=null;pinta($('tit'),x.t,x.t.length);if(on)le([{text:x.v},...leituras($('guia'))],id)};
+const diz=(el,t,fala=voz,c=null)=>{calar(fala);const id=vez;if(!fala){dig=null;pinta(el,t,t.length);return}
+ let a=0;dig={el,t,n:0,ms:0,em:0,ouvido:0,teto:1e9,pronto:parado,soma:[...t].map(x=>a+=peso(x))};pinta(el,t,parado?t.length:0);le([{text:t},...(c?leituras(c):[])],id)};
+
+/* ---------- avisos ---------- */
+const A={
+corrego:{o:"Foi identificada possível ausência de vegetação nativa em Área de Preservação Permanente de curso d'água. Solicita-se manifestação ou retificação das informações declaradas até 15 de março.",e:"Parece que falta mata na beira do córrego. O senhor precisa dizer se está certo ou errado.",n:'Mata na beira do córrego',p:'Responder até 15 de março',ini:'corrego',f:'Parece que falta mata na beira do córrego. Fique tranquilo, não é multa. O prazo é 15 de março.',ler:'O lugar é este, dentro do círculo laranja.',
+ d:[['O que é isso?','O sistema comparou o cadastro com a imagem de satélite. Parece faltar mata na beira do córrego. O senhor só precisa dizer se está certo.'],['Vou perder terra?','O sítio continua do senhor. O que pode mudar é o uso de uma faixa na beira do córrego. Eu mostro o tamanho antes de o senhor responder.']]},
+divisa:{o:"Parte da área declarada coincide com a de outro imóvel inscrito no cadastro. Solicita-se manifestação do declarante ou correção dos limites até 30 de abril.",e:"No cadastro, o seu sítio e o do vizinho se encontram em um pedaço. O senhor precisa dizer se a divisa está certa.",n:'Divisa com o vizinho',p:'Responder até 30 de abril',ini:'divisa',f:'No cadastro, um pedaço do seu sítio ficou em cima do vizinho. Pode ser só um erro no desenho. O prazo é 30 de abril.',ler:'O lugar é este, dentro do círculo laranja.',
+ d:[['O que é isso?','Cada sítio tem um desenho no cadastro. O seu e o do vizinho estão se encontrando em um pedaço. Alguém precisa dizer onde é a divisa certa.'],['O vizinho pegou minha terra?','Este aviso não diz isso. Ele fala só do desenho no cadastro, que não decide quem é o dono da terra.']]},
+documento:{o:"Não foi localizado documento comprobatório de propriedade ou posse do imóvel rural. Solicita-se a apresentação do documento até 10 de maio.",e:"Falta um papel que mostre a sua ligação com o sítio. O senhor precisa mandar uma foto dele.",n:'Documento do sítio',p:'Responder até 10 de maio',ini:'documento',f:'Falta no cadastro um papel que mostre a sua ligação com o sítio. O prazo é 10 de maio.',
+ d:[['Que documento serve?','Pode ser a escritura, a matrícula ou um contrato. Se o senhor não tem nenhum, um técnico ou o sindicato pode orientar.'],['Mando a foto por aqui?','Não precisa mandar pelo WhatsApp. No sistema, eu mostro o lugar certo para colocar a foto.']]}};
+const ORDEM=Object.keys(A),NUM=['um','dois','três','quatro'];
+const ETAPAS=['O aviso chegou','O senhor responde','O órgão ambiental confere','Resolvido'];
+// Em que passo o aviso está. Respondido: passo 3. Guardado sem internet ou esperando ajuda: passo 2.
+const passos=st=>{const p=st==='resolvido'?5:st==='respondido'?3:2,x=st==='ajuda'?'Esperando ajuda':st==='respondido'?'':st==='responder'?'Falta a sua resposta':'Falta a internet voltar';return`<ol class="etapas" data-ler="São quatro passos. Este aviso está ${p===5?'resolvido':'no passo '+(p===3?'três':'dois')}.">${ETAPAS.map((t,i)=>`<li class="${i+1<p?'ok':i+1===p?'ja':''}"${i+1===p?' aria-current="step"':''}><span>${t}${i+1<p?'<small>Feito</small>':i+1===p?`<small>${x||'Está aqui agora'}</small>`:''}</span></li>`).join('')}</ol>`};
+const sobe=()=>{let foi=false;for(const k in S.feitos)if(S.feitos[k].startsWith('guardado')){S.feitos[k]=S.feitos[k]==='guardado'?'respondido':'ajuda';foi=true}return foi};
+const ZERO=()=>({t:'como1',av:'',corrego:'',antes:'',resp:'',quase:false,pts:null,hist:[]});
+// Nome e tratamento: vêm da escolha da pessoa. Sem escolha, fica o exemplo (Seu Antônio), que tem voz gravada.
+const GOV='Antônio Pereira';let NOME={n:guarda('carol-nome')||'Antônio',t:guarda('carol-trato')||'Seu',ok:!!guarda('carol-nome')};
+const quem=()=>NOME.t+' '+NOME.n;
+const g=x=>{if(!x)return x;x=x.replace(/Seu Antônio/g,quem());if(NOME.t!=='Dona')return x;return x.replace(/\b([Dd])o senhor\b/g,'$1a senhora').replace(/\bao senhor\b/g,'à senhora').replace(/\bpelo senhor\b/g,'pela senhora').replace(/\b([Oo]) senhor\b/g,(m,o)=>(o==='O'?'A':'a')+' senhora').replace(/tranquilo/g,'tranquila')};
+const limpaNome=x=>x.replace(/[^\p{L} '-]/gu,'').replace(/\s+/g,' ').trim().slice(0,30);
+// Divisa: a pessoa pode arrastar os pontos. CERCA é o outro lado da área em conflito.
+const LIN0=[[598,652],[612,756],[687,938],[772,1140]],CERCA=[[825,1115],[745,920],[670,740],[655,640]];
+const divD=p=>'M'+p.map(q=>q.join(' ')).join('L'),divA=p=>divD([...p,...CERCA])+'Z';
+const Z0=()=>({av:'',resp:{},visto:{}});
+let S={v:7,off:false,ensinou:false,aba:'cel',z:Z0(),cont:null,veio:'',jaDisse:false,feitos:{},aceite:false,gov:false,...ZERO()},fotos=[],vista='depois';
+const limpaFotos=()=>{fotos.forEach(u=>URL.revokeObjectURL(u));fotos=[]};
+// Exemplo: até 1 módulo fiscal, 14 ha. O riacho da foto foi medido na imagem: 120 m no trecho marcado (0,157 m por ponto).
+// Lei 12.651/2012: 5 m por lado (art. 61-A), teto de 10% da área (art. 61-B); sem uso antes de 22/07/2008, 30 m (art. 4º).
+const RIO=120,conta=()=>{const e=S.antes==='sim',f=e?5:30,b=RIO*f*2;return{e,f,m2:e?Math.min(b,14000):b}};
+const TRACO='M1123 1107C1128 1110 1139 1122 1153 1125C1167 1128 1190 1125 1207 1125C1224 1125 1242 1128 1255 1124C1268 1120 1279 1110 1282 1098C1285 1086 1278 1066 1273 1053C1268 1040 1262 1030 1253 1020C1244 1010 1227 1004 1220 995C1213 986 1207 975 1210 965C1213 955 1229 943 1240 933C1251 923 1268 916 1278 905C1288 894 1291 879 1300 867C1309 855 1320 845 1333 833C1346 821 1375 809 1378 795C1381 781 1364 760 1353 747C1342 734 1324 730 1313 718C1302 706 1295 687 1287 673C1279 659 1270 642 1267 636';
+const TUDO=[-23,0,1960],VISTA={corrego:[950,600,560],divisa:[452,560,560]},ALVO={corrego:[1255,880],divisa:[715,840]};
+const nome=(x,y,t,f)=>`<g font-family="Raleway,Verdana,sans-serif" font-weight="700" font-size="${f}"><rect x="${x-f*.6}" y="${y-f*1.15}" width="${t.length*f*.6+f*1.2}" height="${f*1.65}" rx="${f*.8}" fill="#33231b" opacity=".92"/><text x="${x}" y="${y}" fill="#fff">${t}</text></g>`;
+const risca=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+// Fotografia aérea real. "tipo" diz qual aviso marcar; "faixa" é a mata que volta, em metros, na escala da foto.
+const foto=(tipo,{faixa=0,ler='',de='perto'}={})=>{const v=de==='perto'?VISTA[tipo]:TUDO,a=ALVO[tipo];
+ const rio=(faixa?risca(TRACO,'#1d5c43',faixa*2/.157+8,'opacity=".62"'):'')+risca(TRACO,'#fff',13,'opacity=".9"')+risca(TRACO,'#1f6fd1',8);
+ const cerca='M655 640L670 740L745 920L825 1115';
+ const L=S.pts||LIN0,div=`<path d="${divA(L)}" fill="#f08c00" opacity=".62"/>`+risca(divD(L),'#33231b',13)+risca(divD(L),'#fff',8);
+ return `<div class="mapa${de==='perto'?' z':''}" data-tipo="${tipo}"${ler?` data-ler="${ler}"`:''}><svg viewBox="${v[0]} ${v[1]} ${v[2]} ${v[2]}" role="img" aria-label="Fotografia do sítio visto de cima, com o lugar do aviso marcado"><image href="terra.jpg" width="1914" height="1960"/>
+ ${tipo==='corrego'?rio:div}
+ <g class="longe"><circle cx="${a[0]}" cy="${a[1]}" r="${tipo==='corrego'?330:300}" fill="none" stroke="#fff" stroke-width="34"/><circle cx="${a[0]}" cy="${a[1]}" r="${tipo==='corrego'?330:300}" fill="none" stroke="#f08c00" stroke-width="22"/>${nome(760,470,'Casa',76)}${nome(1090,590,'Galpão',76)}${nome(1130,1390,'Estrada',76)}</g>
+ <g class="perto">${tipo==='corrego'?nome(1024,790,'Galpão',22)+nome(972,1020,'Estrada',22)+nome(1330,960,faixa?`${faixa} metros`:'Córrego',22):nome(478,930,'Roça do vizinho',22)+nome(800,720,'Seu pasto',22)+nome(842,1010,'Cerca',22)}</g></svg><button class="b o ic lup" data-zoom>${de==='perto'?'Ver o sítio inteiro':'Ver de perto'}</button></div>`};
+let voo=0;const zoom=(m,perto,ja)=>{const g=m.querySelector('svg'),b=perto?VISTA[m.dataset.tipo]:TUDO,a=g.getAttribute('viewBox').split(' ').map(Number),t0=performance.now(),eu=++voo;m.classList.toggle('z',perto);m.querySelector('[data-zoom]').textContent=perto?'Ver o sítio inteiro':'Ver de perto';
+ const p=t=>{if(eu!==voo||!g.isConnected)return;const k=ja||parado?1:Math.min(1,(t-t0)/1600),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,w=a[2]*Math.pow(b[2]/a[2],e),r=a[2]===b[2]?e:(a[2]-w)/(a[2]-b[2]);g.setAttribute('viewBox',`${a[0]+(b[0]-a[0])*r} ${a[1]+(b[1]-a[1])*r} ${w} ${w}`);if(k<1)requestAnimationFrame(p)};p(t0)};
+const mexeMapa=()=>{const L=S.pts||LIN0;return `<div class="mapa mexe" data-ler="As bolinhas laranja são os pontos da divisa. Encoste o dedo em uma e arraste."><svg viewBox="430 560 620 620" role="group" aria-label="Mapa da divisa. Escolha um ponto com Tab e mova com as setas."><image href="terra.jpg" width="1914" height="1960"/><path id="dA" d="${divA(L)}" fill="#f08c00" opacity=".45"/>${risca(divD(L),'#33231b',13,'id="dB"')}${risca(divD(L),'#fff',8,'id="dC"')}${L.map((q,i)=>`<g class="pt" data-i="${i}" transform="translate(${q[0]} ${q[1]})" tabindex="0" role="img" aria-label="Ponto ${i+1} da divisa"><circle r="46" fill="transparent"/><circle class="pv" r="28" fill="#f08c00" stroke="#fff" stroke-width="6"/><text y="11" text-anchor="middle" font-size="30" font-weight="800" fill="#1b1b1b" font-family="Verdana,sans-serif">${i+1}</text></g>`).join('')}</svg></div>`};
+const op=(at,t,ler,pq='')=>`<button class="op" ${at} data-ler="§${ler&&ler[0]==='='?ler.slice(1):t.charAt(0).toLowerCase()+t.slice(1)}."><span class="tx">${t}${pq?`<small>${pq}</small>`:''}</span></button>`;
+const NUMC=['Um','Dois','Três','Quatro'];
+const ops=(...o)=>`<div class="ops">${o.map((h,i)=>h.replace('data-ler="§',`data-ler="${NUMC[i]}, `)).join('')}</div>`;
+const tresOp=(k,a,b,c)=>ops(op(`data-k="${k}" data-v="sim" data-ic="✓"`,a[0]),op(`data-k="${k}" data-v="nao" data-ic="✗"`,b[0]),op(`data-k="${k}" data-v="naosei" data-ic="?"`,c[0]));
+const camera=x=>`<div class="file"><span class="b o" data-ler="Para tirar a foto, toque no primeiro botão.">${fotos.length?'Tirar outra foto':'Tirar ou escolher foto'}</span><input type="file" id="foto" accept="image/*" multiple aria-label="Tirar ou escolher foto"></div>${fotos.length?`<div class="fotos">${fotos.map((u,i)=>`<img src="${u}" alt="Foto ${i+1}">`).join('')}</div>`:''}<button class="b" data-envia data-ler="Para enviar, toque no botão verde.">${fotos.length?'Enviar com foto':'Enviar sem foto'}</button>${x?`<p class="s">${x}</p>`:''}`;
+const sim=t=>`<button class="b" data-envia data-ler="Para confirmar, toque no botão verde: ${t}.">${t}</button>`;
+const mais=()=>'<details class="mais"><summary>Mais opções</summary><button class="b o" data-vai="original">Ver o aviso original</button><button class="b o" data-wa>Continuar no WhatsApp</button></details>';
+const T={
+como1:()=>({n:0,t:(NOME.ok?'Oi, Seu Antônio! ':'Oi! ')+'Eu sou a Carol. Eu leio tudo em voz alta, e o que eu estiver lendo fica com a borda laranja. '+(NOME.ok?'O senhor quer':'Quer')+' aprender a usar, ou já quer ver os avisos?',h:ops(op('data-vai="como2"','Quero aprender a usar','Para aprender a usar, toque no número um.'),op('data-lista','Ver os avisos','Para ver os avisos, toque no dois.'))}),
+como2:()=>({n:0,mic:1,t:S.quase?'Quase! Esse é o número dois. Tente de novo: toque no número um.':'Para responder, toque no botão com o número. Não precisa esperar eu terminar. Vamos treinar: toque no número um.',h:ops(op('data-vai="como3"','Número um','Este é o número um.'),op('data-quase','Número dois','Este é o número dois.'))}),
+como3:()=>({n:0,aju:1,ensina:1,t:'Muito bem! É assim que funciona. E fique tranquilo: nada é enviado antes de o senhor confirmar.',h:ops(op('data-lista','Ver os avisos','Agora, toque no número um para ver os avisos.'))}),
+entrar:()=>({n:0,mic:1,t:'Para ver os avisos do seu sítio, primeiro é preciso entrar com a conta gov.br. A senha vai só na página do gov.br. Eu nunca peço senha. Vamos entrar?',h:ops(op('data-gov','Entrar com gov.br','Para entrar, toque no número um.','Demonstração: entrada de faz de conta'),op('data-vai="semgov"','Não tenho conta gov.br','Se não tem conta, toque no dois.'),op('data-vai="comogov"','Como funciona?','E se quer saber como funciona, toque no três.'))+'<p class="s">Demonstração: esta página não abre o gov.br e não pede CPF nem senha.</p>'}),
+comogov:()=>({n:0,mic:1,t:'Funciona assim: o sistema Meu Imóvel Rural abre a página oficial do gov.br. Lá, a pessoa coloca o CPF e a senha, ou usa o aplicativo gov.br. Depois, o gov.br traz de volta para o sistema, e eu continuo daqui. Eu só fico sabendo quem entrou. A senha eu não vejo.',h:ops(op('data-gov','Entrar com gov.br','Para entrar, toque no número um.','Demonstração: entrada de faz de conta'),op('data-vai="semgov"','Não tenho conta gov.br','Se não tem conta, toque no dois.'))}),
+semgov:()=>({n:0,mic:1,t:'Sem problema. A conta gov.br é de graça. Dá para criar no aplicativo gov.br, ou pedir ajuda a um técnico, ao sindicato ou à Emater.',h:ops(op('data-vai="entrar"','Já tenho, quero entrar','Se já tem conta, toque no número um.'),op('data-zero','Sair','Para sair, toque no dois.'))}),
+semrede:()=>({n:0,t:'Para entrar no gov.br, precisa de internet. Depois da primeira entrada, eu funciono mesmo sem sinal.',h:ops(op('data-gov','Tentar de novo','Quando o sinal voltar, toque no número um.'),op('data-zero','Sair','Para sair, toque no dois.'))}),
+conferi:()=>({n:0,mic:1,t:'Pronto, a entrada pelo gov.br deu certo. Eu conferi três coisas, e está tudo certo. Posso continuar?',h:`<ul class="confere" data-ler="Primeiro: a conta gov.br é de ${GOV}. Segundo: o Sítio Água Clara está no nome dessa pessoa no cadastro. Terceiro: com essa conta, dá para responder os avisos deste sítio.">${[`Conta gov.br de ${GOV}`,'O Sítio Água Clara está nesse nome no cadastro','Essa conta pode responder os avisos deste sítio'].map(x=>`<li>${x}</li>`).join('')}</ul>`+ops(op('data-vai="nome"','Pode continuar','Para continuar, toque no número um.'),op('data-saigov','Essa conta não é minha','Se essa conta não é sua, toque no dois.'))+'<p class="s">Demonstração: a entrada foi simulada e os dados são de exemplo.</p>'}),
+naoeu:()=>({n:0,t:'Então eu não mostro os avisos deste sítio. Só quem está no cadastro, ou quem tem autorização, pode responder. Um técnico ou o sindicato pode ajudar.',h:ops(op('data-vai="entrar"','Entrar com outra conta','Para entrar com outra conta, toque no número um.'),op('data-zero','Sair','Para sair, toque no dois.'))}),
+nome:()=>({n:0,mic:1,t:`Posso chamar de Seu ${GOV.split(' ')[0]}?`,v:`Oi! Eu sou a Carol, e leio tudo em voz alta. No gov.br, o nome é ${GOV}. Eu uso os dados do seu cadastro só para explicar os avisos. Posso chamar de Seu ${GOV.split(' ')[0]}?`,h:ops(op(`data-nome="Seu|${GOV.split(' ')[0]}" data-ic="✓"`,'Pode'),op('data-vai="outro"','Outro nome'))}),
+outro:()=>({n:0,t:'Escreva o nome e escolha Seu ou Dona.',v:'Escreva o nome que eu devo usar e escolha Seu ou Dona. Depois, toque em Pronto.',h:`<label class="campo" data-ler="Primeiro, toque no espaço e escreva o nome.">Nome<input id="nm" type="text" autocomplete="given-name" maxlength="30" value="${NOME.ok?NOME.n:''}"></label><div class="duo" role="group" aria-label="Como chamar" data-ler="Depois, escolha Seu ou Dona."><button data-trato="Seu" aria-pressed="${NOME.t!=='Dona'}">Seu</button><button data-trato="Dona" aria-pressed="${NOME.t==='Dona'}">Dona</button></div><button class="b" data-pronto data-ler="No fim, toque no botão verde, Pronto.">Pronto</button>`}),
+tirou:()=>({n:0,fim:1,t:'Pronto. Você saiu do gov.br neste celular.',v:'Pronto. Tirei a permissão e saí da conta gov.br neste celular. Para usar de novo, é só entrar outra vez.',h:ops(op('data-zero','Começar de novo','Para começar de novo, toque no número um.'))}),
+mexe:()=>({n:2,t:'Arraste as bolinhas laranja até a cerca.',v:'Então mostre onde fica a cerca de verdade. Arraste as bolinhas laranja até a cerca. Depois, toque no número um.',h:mexeMapa()+ops(op('data-vai="corrige"','Pronto, a cerca é aqui','Quando terminar, toque no número um.'),op('data-desfaz','Desfazer','Para voltar ao desenho de antes, toque no dois.'),op('data-pula','Não sei mexer','E se não sabe mexer, toque no três. Eu chamo ajuda.'))}),
+aceite:()=>({n:0,mic:1,sn:1,so:1,t:'Combinado, Seu Antônio. Agora, preciso da sua permissão. Para ajudar, eu uso os dados do seu cadastro e as suas respostas. O senhor pode tirar a permissão quando quiser, nos Ajustes. O senhor concorda?',h:ops(op('data-aceita','Concordo','Se concorda, toque no número um.'),op('data-vai="semaceite"','Não concordo','Se não concorda, toque no dois.'),op('data-vai="dados"','Quais dados?','E se quer saber quais dados são, toque no três.'))}),
+dados:()=>({n:0,mic:1,sn:1,so:1,t:'Eu uso o desenho do sítio, os avisos e as suas respostas. A foto, só se o senhor tirar. Do gov.br, eu só sei quem entrou. Eu nunca peço senha nem pagamento. O senhor concorda?',h:ops(op('data-aceita','Concordo','Se concorda, toque no número um.'),op('data-vai="semaceite"','Não concordo','Se não concorda, toque no dois.'))+'<p class="s">Se responder falando, o navegador transforma a voz em texto. Nesta demonstração, nada é enviado ao órgão ambiental.</p>'}),
+semaceite:()=>({n:0,mic:1,t:'Tudo bem, a escolha é do senhor. Sem a permissão, eu não mostro os avisos. Um técnico ou o sindicato também pode ajudar.',h:ops(op('data-vai="aceite"','Mudei de ideia','Se mudar de ideia, toque no número um.'),op('data-zero','Sair','Para sair, toque no dois.'))}),
+lista:()=>{const f=ORDEM.filter(k=>!S.feitos[k]);return{n:0,mic:1,aju:1,v:f.length===ORDEM.length?'Seu Antônio, o senhor tem 3 avisos. O mais urgente é o primeiro. Qual o senhor quer ver?':undefined,t:f.length===ORDEM.length?'São 3 avisos. Qual quer ver?':f.length?`${f.length>1?`Faltam ${f.length} avisos`:'Falta só 1 aviso'}. Qual agora?`:'Muito bem, Seu Antônio! O senhor já viu todos os avisos.',
+ h:ops(...ORDEM.map((k,i)=>{const e=S.feitos[k];return op(`data-av="${k}"${e?' data-ok':''}`,A[k].n,`=${A[k].n.charAt(0).toLowerCase()+A[k].n.slice(1)}, ${e?(e.endsWith('ajuda')?'esperando ajuda':e==='resolvido'?'resolvido':'já respondido'):A[k].p.replace('Responder até','até')}`,e?(e.startsWith('guardado')?'Guardado no celular':e==='ajuda'?'Esperando ajuda':e==='resolvido'?'Resolvido':'Respondido'):A[k].p)}))+(f.length?'':'<p class="dica" data-ler="Se for pedir o Pronaf ou o seguro rural, ter os avisos resolvidos ajuda a evitar atraso.">Se for pedir o Pronaf ou o seguro rural, ter os avisos resolvidos ajuda a evitar atraso.</p>')}},
+aviso:()=>({n:0,mic:1,t:A[S.av].f,h:(A[S.av].ler?foto(S.av,{ler:A[S.av].ler,de:'longe'}):'')+ops(op(`data-vai="${A[S.av].ini}"`,'Resolver com a Carol','Para resolver agora comigo, toque no número um.'),op('data-wa','Receber no WhatsApp','Se prefere receber no WhatsApp, toque no dois.'),op('data-ajuda','Quero ajuda','E se quer a ajuda de uma pessoa, toque no três.'))+'<button class="b o" data-vai="original" data-ler="Para ver o aviso do jeito que ele veio, toque no último botão.">Ver o aviso original</button>'}),
+original:()=>({n:0,mic:1,t:'O aviso do jeito que veio.',v:'Este é o aviso do jeito que ele veio. As palavras são difíceis, por isso eu explico embaixo.',h:`<div class="papel" data-ler="${A[S.av].o}"><b>O que está escrito</b><p>${A[S.av].o}</p></div><div class="papel claro" data-ler="Em palavras simples: ${A[S.av].e}"><b>Em palavras simples</b><p>${A[S.av].e}</p></div>`}),
+corrego:()=>({n:1,mic:1,sn:1,voa:1,t:'O córrego passa no risco azul?',v:A.corrego.f+' Este é o seu sítio, visto de cima. O córrego passa onde está o risco azul?',h:foto('corrego',{ler:'O galpão fica em cima, e a estrada, à esquerda.'})+tresOp('corrego',['Passa','Se passa, toque no número um.'],['Não passa','Se não passa, toque no dois.'],['Não sei','E se não sabe, não tem problema: toque no três.'])+mais()}),
+antes:()=>({n:1,mic:1,sn:1,t:'Antes de 2008, já tinha roça ou pasto ali?',v:'Agora, puxe pela memória. Antes de julho de 2008, já tinha roça ou pasto na beira do córrego?',h:tresOp('antes',['Já tinha','Se já tinha, toque no número um.'],['Não tinha','Se não tinha, toque no dois.'],['Não sei','E se não lembra, toque no três.'])}),
+muda:()=>{const c=conta();return{n:2,mic:1,sn:1,t:`A mata volta em ${c.f} metros de cada lado. Concorda?`,v:`Se o senhor concordar, a mata vai ter que voltar em ${c.f} metros de cada lado do córrego. No trecho marcado, isso dá mais ou menos ${br(c.m2)} metros quadrados, e pode ser preciso assinar um compromisso de recuperação. Quem confirma é o órgão ambiental. O senhor concorda?`,
+ h:`${foto('corrego',{faixa:c.f,ler:'A faixa verde escura é onde a mata volta.'})}<p class="dica">Pode ser preciso assinar um compromisso de recuperação.</p>${ops(op('data-envia data-ic="✓"','Sim, concordo'),op('data-vai="diferente" data-ic="✗"','Não concordo'),op('data-ajuda data-ic="?"','Quero ajuda'))}<details><summary>Ver a conta</summary><p class="s">Trecho de ${RIO} m × ${c.f} m × 2 lados = ${br(c.m2)} m². ${c.e?'Imóvel de até 1 módulo fiscal com uso antes de 22/07/2008: Lei 12.651/2012, arts. 61-A e 61-B.':'Sem uso antes de 22/07/2008, vale a faixa geral de 30 m: Lei 12.651/2012, art. 4º.'} O estado pode ter regra própria.</p></details>`}},
+diferente:()=>({n:3,t:'Tire uma foto do lugar.',v:'Então vamos mostrar como é de verdade. Tire uma foto do lugar, e ela vai junto com a sua resposta.',h:camera()}),
+concordo:()=>({n:3,t:`Só para ter certeza: a mata volta em ${conta().f} metros de cada lado do córrego, e pode ser preciso assinar um compromisso de recuperação. O senhor confirma?`,h:sim('Sim, concordo')}),
+divisa:()=>({n:1,mic:1,sn:1,voa:1,t:'A linha branca é a divisa certa?',v:A.divisa.f+' Este é o seu sítio, visto de cima. A linha branca é a sua divisa no cadastro. Ela está no lugar certo?',h:foto('divisa',{ler:'A parte laranja é onde o seu cadastro e o do vizinho se encontram.'})+tresOp('divisa',['Está certa','Se está certa, toque no número um.'],['Está errada','Se está errada, toque no dois.'],['Não sei','E se não sabe, toque no três.'])+mais()}),
+prova:()=>({n:2,t:'Tire uma foto da cerca ou do marco.',v:'Então vamos mostrar. Tire uma foto da cerca ou do marco da divisa, e ela vai junto com a sua resposta.',h:camera()}),
+corrige:()=>({n:2,t:'Posso pedir para acertarem a divisa?',v:(S.pts?'Então eu peço para acertarem a divisa do jeito que o senhor marcou no mapa. ':'Então eu peço para acertarem o desenho da divisa. ')+'O órgão ambiental confere antes de mudar. O senhor confirma?',h:sim('Sim, pode pedir')}),
+documento:()=>({n:1,mic:1,sn:1,t:'Tem escritura, matrícula ou contrato do sítio?',v:A.documento.f+' O documento pode ser a escritura, a matrícula ou um contrato do sítio. O senhor tem algum desses em casa?',h:tresOp('documento',['Tenho','Se tem, toque no número um.'],['Não tenho','Se não tem, toque no dois.'],['Não sei','E se não sabe qual é, toque no três.'])+mais()}),
+papel:()=>({n:2,t:'Tire uma foto do papel, num lugar claro.',v:'Que bom! Coloque o papel em um lugar claro e tire uma foto. Depois, é só enviar.',h:camera('Demonstração: use um papel qualquer, não um documento de verdade.')}),
+ajuda:()=>({n:3,t:'Posso mostrar este aviso a um técnico?',v:(S.resp==='duvida'?'Tudo bem, não tem problema. ':'')+'Um técnico ou o sindicato pode ajudar o senhor. Posso mostrar este aviso para eles?',h:sim('Sim, pode mostrar')}),
+fim:()=>{const g=S.feitos[S.av]||'ajuda';return{n:3,fim:1,t:g.startsWith('guardado')?'Resposta guardada no celular. Eu envio quando a internet voltar.':g==='ajuda'?'Pronto! Eu aviso quando alguém puder ajudar.':g==='resolvido'?'Este aviso está resolvido.':'Pronto! Agora é a vez do órgão ambiental. Eu aviso quando tiver novidade.',h:(S.av?passos(g):'')+ops(op('data-lista','Ver outros avisos','Para ver os outros avisos, toque no número um.'),op('data-wa','Acompanhar no WhatsApp'),op('data-zero','Começar de novo','Para começar tudo de novo, toque no dois.'))}}};
+
+/* ---------- telas ---------- */
+const aba=n=>{S.aba=n;all('.col',c=>c.classList.toggle('on',c.id===n));$('topoT').textContent=n==='cel'?'Avisos do CAR':n==='wa'?'WhatsApp simulado':'Meu Imóvel Rural';$('topoP').textContent=n==='wa'?'Demonstração, nada é enviado':'Demonstração, não é oficial'};
+const micro=()=>all('.mic',m=>m.hidden=!dita);
+const guia=anda=>{const x=T[S.t]();x.t=g(x.t);x.h=g(x.h);if(x.v)x.v=g(x.v);if(S.veio){x.v='Vamos continuar de onde paramos. '+(x.v||x.t);x.h=`<p class="dica">Resposta no WhatsApp: ${S.veio}.</p>`+x.h}if(x.n===1&&!S.ensinou)x.v=(x.v||x.t)+' Para responder, toque no botão com o número.';aba('guia');$('prog').hidden=!x.n;$('prog').innerHTML=[1,2,3].map(i=>`<i class="${i<=x.n?'f':''}"></i>`).join('');$('ler2').dataset.ler=x.ensina?'Se não entendeu, toque em Ouvir de novo.':'';
+ $('passo').innerHTML=`<p class="fala" id="tit" role="heading" aria-level="2" tabindex="-1" style="outline:0;box-shadow:none"></p>${x.h}`;pinta($('tit'),x.t,x.t.length);
+ const v=!x.fim&&S.t!=='como1'&&S.t!=='lista'&&S.t!=='nome';$('nav').innerHTML=(x.mic?'<button class="b o ic mic" hidden data-ler="Se preferir, também pode responder falando.">Responder falando</button>':'')+(v?`<button class="b o ic vol q" id="volta" data-ler="${x.ensina?'Se errou, toque em Voltar.':''}">Voltar</button>`:'')+(x.aju||x.sn&&!x.so&&S.t!=='muda'?`<button class="b o ic aju q" data-ajuda data-ler="${x.ensina?'E se precisar de alguém, toque em Quero ajuda.':''}">Quero ajuda</button>`:'');$('nav').hidden=!$('nav').innerHTML;micro();
+ if(anda){$('tit').focus({preventScroll:true});scrollTo(0,0);const m=$('passo').querySelector('.mapa');if(m&&x.voa&&!parado){m.querySelector('svg').setAttribute('viewBox',`${TUDO[0]} ${TUDO[1]} ${TUDO[2]} ${TUDO[2]}`);setTimeout(()=>zoom(m,true),700)}falaTela(x,voz)}};
+const vai=t=>{S.hist.push(S.t);S.t=t;S.veio='';guia(1)};
+// Vem do WhatsApp: abre o aviso no ponto em que a conversa parou, com o que a pessoa já disse.
+const continua=()=>{const{av,r}=S.cont;S.cont=null;Object.assign(S,ZERO(),{av,hist:['lista'],t:A[av].ini});if(S.feitos[av])S.t='fim';
+ else if(r){S.veio=CONVERSA.AV[av].r[r][1];if(av==='corrego'){S.antes=r;S.jaDisse=true}else{S.hist.push(av);S[av]=r;S.t={divisa:{sim:'prova',nao:'mexe'},documento:{sim:'papel'}}[av][r]}}
+ limpaFotos();guia(1)};
+const lista=dir=>{if(dir&&NOME.ok&&S.cont)return continua();S.veio='';S.jaDisse=false;Object.assign(S,ZERO(),!NOME.ok?{t:'nome',hist:[]}:{t:'lista'});const pr=ORDEM.find(k=>!S.feitos[k]);if(dir&&NOME.ok&&pr&&!Object.keys(S.feitos).length)Object.assign(S,{av:pr,t:A[pr].ini,hist:['lista']});limpaFotos();vista='depois';guia(1)};
+const zera=()=>{limpaFotos();['carol-aceite','carol-gov','carol-nome','carol-trato'].forEach(k=>guarda(k,''));NOME={n:'Antônio',t:'Seu',ok:false};S={...S,z:Z0(),cont:null,veio:'',jaDisse:false,feitos:{},aceite:false,gov:false,...ZERO()};$('chat').textContent=''};
+const ajustes=v=>{$('aj').hidden=!v;$('bAj').setAttribute('aria-expanded',v);if(v)mostraVoz();$('bAj').textContent=v?'Fechar':'Ajustes'};
+const estado=()=>{$('entra').hidden=S.gov;$('abre').hidden=!S.gov;$('dono').hidden=!S.gov;$('noti').hidden=!S.gov;$('zap').hidden=!S.gov;{const pr=ORDEM.find(k=>!S.feitos[k]);$('notiTx').textContent=pr?`${A[pr].n}. ${A[pr].p}.`:'Todos os avisos foram vistos.';const n=pr?`${A[pr].n}. ${A[pr].p}.`:'';$('zapTx').textContent=g(pr?'Seu Antônio, chegou um aviso do CAR do seu sítio. Toque para conversar com a Carol.':'Seu Antônio, eu aviso aqui quando tiver novidade.');$('celT').textContent=$('celT').dataset.ler=pr?'Chegou um aviso do CAR':'Todos os avisos foram vistos';$('celP').textContent=$('celP').dataset.ler=pr?'É o mesmo aviso nos dois lugares. Onde quer abrir?':'Onde quer acompanhar?';$('celZ').textContent=pr?'Carol do CAR: chegou um aviso do seu sítio.':'Carol do CAR: eu aviso quando tiver novidade.';$('celM').textContent=n||'Acompanhar os avisos.'}
+ {const c=S.cont;$('segue').hidden=!c;if(c)$('segue').textContent=`Do WhatsApp: ${A[c.av].n}. ${S.gov?'':'Entre e '}${S.gov?'C':'c'}ontinue de onde parou.`;$('abreT').textContent=c?'Vamos continuar de onde paramos':'A Carol tem avisos sobre o seu sítio';if(c){$('noti').hidden=$('zap').hidden=true}}
+ $('nomeA').hidden=!NOME.ok;$('tira').hidden=!(S.gov||S.aceite);$('ritmo').setAttribute('aria-pressed',!voz);$('fCalma').setAttribute('aria-pressed',calmo);$('rede').hidden=!S.off;$('fRede').setAttribute('aria-pressed',S.off)};
+
+/* ---------- conversa simulada no WhatsApp: textos em conversa.js ---------- */
+const fotoZap=q=>foto(q).replace(/<button[\s\S]*<\/button>/,'').replace('role="img"','role="img" style="pointer-events:none"');
+const poe=(d,topo)=>{$('chat').append(d);d.scrollIntoView({block:topo?'start':'nearest',behavior:parado?'auto':'smooth'})};
+const cria=(t,c,x)=>{const d=document.createElement(t);if(c)d.className=c;if(x)d.textContent=x;return d};
+const fechaEscolhas=()=>all('#chat .esc,#chat .tempo',x=>x.remove());
+const balao=(m,ultimo)=>{const d=cria('div','m'+(m.img?' foto':'')),s=cria('span','',m.t),a=cria('button','aud');a.append(cria('span','','Ouvir'));a.setAttribute('aria-label','Ouvir a mensagem da Carol');
+ let e=null;if(m.ops.length){e=cria('div','esc');e.setAttribute('role','group');e.setAttribute('aria-label','Escolha');m.ops.forEach(([id,t],i)=>{const b=cria('button','',t);b.dataset.z=id;b.dataset.zav=m.av;b.dataset.n=i+1;e.append(b)})}
+ // Como no WhatsApp, o áudio só toca quando a pessoa toca nele.
+ a.onclick=()=>{if(a.classList.contains('on'))return calar();calar(true);dig=null;a.classList.add('on');a.lastChild.textContent='Parar';if(CONVERSA.GRAVADAS.includes(CONVERSA.NUM[m.id])){const id=vez;som.onplaying=()=>{if(id===vez){fala_(true);marca(s)}};som.ontimeupdate=null;som.onended=()=>acabou(id);som.onerror=()=>{if(id===vez)noAparelho([{text:CONVERSA.fala(m),el:s}],id)};som.src=CONVERSA.arquivo(m.id);som.defaultPlaybackRate=som.playbackRate=calmo?.82:1;som.play().catch(()=>{});return}const L=[{text:m.t,el:s}];if(e&&e.isConnected)[...e.children].forEach((b,i)=>L.push({el:b,text:`${NUMC[i]}, ${b.textContent.charAt(0).toLowerCase()+b.textContent.slice(1)}${b.textContent.endsWith('?')?'':'.'}`}));le(L,vez)};
+ d.append(a);if(m.img)d.insertAdjacentHTML('beforeend',fotoZap(m.img));d.append(s);if(m.fase&&m.fase!=='guardado')d.insertAdjacentHTML('beforeend',g(passos(m.fase)).replace(/ data-ler="[^"]*"/,''));poe(d,true);
+ if(ultimo&&e)$('chat').append(e);
+ if(ultimo&&m.tempo){const b=cria('button','tempo','Demonstração: passar alguns dias');b.dataset.z=m.tempo;b.dataset.zav=m.av;$('chat').append(b)}};
+let zapVez=0;
+const manda=M=>{S.z.ult=M[M.length-1];const eu=++zapVez,d=cria('div','m dots');d.innerHTML='<i></i><i></i><i></i>';poe(d);$('waSt').textContent='digitando...';setTimeout(()=>{d.remove();$('waSt').textContent='Conversa simulada';if(eu!==zapVez)return;const alvo=$('chat').lastElementChild;M.forEach((m,i)=>balao(m,i===M.length-1));if(M.length>1){const b=$('chat').querySelectorAll('.m');b[b.length-M.length].scrollIntoView({block:'start'})}},parado?0:600)};
+const st=()=>({av:S.z.av,resp:S.z.resp,feitos:S.feitos});
+const abreZap=av=>{calar();const pr=ORDEM.find(k=>!S.feitos[k]);av=av||S.z.av||pr||ORDEM[0];aba('wa');scrollTo(0,0);const novo=!$('chat').children.length,f=S.feitos[av]||'';
+ if(novo)$('chat').append(cria('p','dia','Hoje'));
+ if(novo||av!==S.z.av||f!==(S.z.visto[av]||'')){fechaEscolhas();S.z.av=av;S.z.visto[av]=f;
+  const T1=n=>CONVERSA.tela(n,av,{fase:CONVERSA.fase(f)});manda([...(novo?[T1('oi')]:[]),T1(!f?'ini':f==='respondido'?'recebi':f==='ajuda'?'pode':'como')])}
+ else $('chat').lastElementChild.scrollIntoView({block:'nearest'})};
+const abreSis=()=>{calar();S.gov&&NOME.ok?continua():(aba('mir'),estado(),scrollTo(0,0))};
+const toqueZap=(id,av,texto)=>{calar();zapVez++;all('#chat .dots',x=>x.remove());const demo=!CONVERSA_BOTOES.has(id);
+ if(id!=='sis'){fechaEscolhas();$('chat').append(cria('p',demo?'dia':'m eu',demo?'Alguns dias depois':texto))}
+ if(S.off&&id!=='sis')return manda([{...S.z.ult,id:'semsinal',img:'',fase:'',t:'Sem internet agora. O WhatsApp entrega quando o sinal voltar. Depois, toque de novo.'}]);
+ S.z.av=av;const s=st(),R=CONVERSA.passo(s,id);S.z.av=s.av;ORDEM.forEach(k=>S.z.visto[k]=S.feitos[k]||'');
+ if(R.sai==='sis'){S.cont={av,r:S.feitos[av]?'':S.z.resp[av]||''};estado();return abreSis()}
+ manda(R.msgs);estado()};
+const CONVERSA_BOTOES=new Set(['aqui','sis','seguro','p0','p1','faz','sim','nao','naosei','depois','ajuda','pode','agoranao','como','outro']);
+
+/* ---------- toques ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='abre'){if(synth&&window.claude?.use){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}lista(1)}
+ else if(b.id==='bAj')ajustes($('aj').hidden)
+ else if('como' in d){ajustes(false);S.t='como2';S.quase=false;S.hist=['lista'];guia(1)}
+ else if('lista' in d)lista()
+ else if('quase' in d){S.quase=true;guia(1)}
+ else if(d.av){Object.assign(S,ZERO(),{av:d.av,hist:['lista'],t:A[d.av].ini});if(S.feitos[d.av]){S.t='fim'}guia(1)}
+ else if(d.vai){S.quase=false;vai(d.vai)}
+ else if('wa' in d)abreZap(S.aba==='guia'?S.av:'')
+ else if(d.z)toqueZap(d.z,d.zav,b.textContent)
+ else if('sis' in d){S.cont=null;S.gov?S.feitos[ORDEM[0]]!==undefined||NOME.ok?lista():(aba('mir'),estado()):(aba('mir'),estado());scrollTo(0,0)}
+ else if('cel' in d){calar();aba('cel');estado();scrollTo(0,0)}
+ else if('celler' in d){if(falando)return calar();calar(true);dig=null;le(leituras($('cel')),vez)}
+ else if('ajuda' in d){S.resp='ajuda';vai('ajuda')}
+ else if('termos' in d){calar();const id=vez;le([{text:'A Carol lê os avisos do CAR em voz alta e explica. Os seus dados ficam no CAR oficial. Ela nunca pede senha nem pagamento. Isto é uma demonstração. Para aceitar e entrar, toque no botão azul.'}],id)}
+ else if('gov' in d){if(S.off){diz($('entraMsg'),'Para entrar no gov.br, precisa de internet. Depois da primeira entrada, a Carol funciona sem sinal.',voz);return}calar();S.gov=true;S.aceite=true;guarda('carol-gov','1');guarda('carol-aceite','1');estado();$('abre').focus()}
+ else if('saigov' in d){S.gov=false;guarda('carol-gov','');estado();vai('naoeu')}
+ else if(d.nome){const[t,n]=d.nome.split('|');NOME={n,t,ok:true};guarda('carol-nome',n);guarda('carol-trato',t);estado();lista(1)}
+ else if(d.trato){all('[data-trato]',x=>x.setAttribute('aria-pressed',x===b))}
+ else if('pronto' in d){const n=limpaNome($('nm').value);if(!n){diz($('tit'),'Escreva o nome primeiro. Depois, toque em Pronto.',true);$('nm').focus();return}const t=document.querySelector('[data-trato][aria-pressed=true]')?.dataset.trato||'Seu';NOME={n,t,ok:true};guarda('carol-nome',n);guarda('carol-trato',t);estado();lista(1)}
+ else if(b.id==='nomeA'){ajustes(false);S.hist=['lista'];S.t='outro';guia(1)}
+ else if(b.id==='tira'){ajustes(false);zera();estado();S.t='tirou';S.hist=[];guia(1)}
+ else if('desfaz' in d){S.pts=null;desenha()}
+ else if('pula' in d){S.pts=null;S.resp='duvida';vai('ajuda')}
+ else if('aceita' in d){S.aceite=true;guarda('carol-aceite','1');lista()}
+ else if(d.k){const k=d.k,v=d.v;S[k]=v;S.ensinou=true;if(v==='naosei'||k==='documento'&&v==='nao'){S.resp='duvida';vai('ajuda')}else if(k==='corrego'&&v==='sim'&&S.jaDisse){S.jaDisse=false;S.hist.push('corrego');S.t='antes';vai('muda')}else vai({corrego:{sim:'antes',nao:'diferente'},antes:{sim:'muda',nao:'muda'},divisa:{sim:'prova',nao:'mexe'},documento:{sim:'papel'}}[k][v])}
+ else if('envia' in d){if(S.t!=='ajuda')S.resp='enviado';if(S.av)S.feitos[S.av]=(S.off?'guardado':'')+(S.t==='ajuda'?(S.off?'-':'')+'ajuda':S.off?'':'respondido');vai('fim')}
+ else if('zero' in d){calar();ajustes(false);zera();aba('cel');scrollTo(0,0);estado()}
+ else if(b.id==='volta'){S.t=S.hist.pop()||'lista';S.resp='';S.t==='lista'?lista():guia(1)}
+ else if(d.voz==='ler'){const x=T[S.t]();x.t=g(x.t);if(x.v)x.v=g(x.v);falaTela(x,true)}
+ else if(d.voz){voz=!voz;guarda('carol-ritmo',voz?'voz':'rapido');calar();estado()}
+ else if('zoom' in d){const m=b.closest('.mapa');zoom(m,!m.classList.contains('z'))}
+ else if(d.vista){calar();vista=d.vista;guia();document.querySelector(`[data-vista=${vista}]`).focus({preventScroll:true})}
+ else if(b.classList.contains('mic'))ouvir(b)
+ else if(b.id==='fCalma'){calmo=!calmo;guarda('carol-calma',calmo?'1':'0');estado();calar(true);dig=null;le([{text:g('Oi, Seu Antônio! Eu sou a Carol. Está me ouvindo bem?')}],vez)}
+ else if(b.id==='troca'){nVoz=(nVoz+1)%(tts?4:doAparelho().length||1);guarda('carol-voz',nVoz);calar(true);dig=null;le([{text:g('Oi, Seu Antônio! Eu sou a Carol. Está me ouvindo bem?')}],vez)}
+ else if(b.id==='fLetra'||b.id==='fLetra2'){const on=root.classList.toggle('grande');['fLetra','fLetra2'].forEach(i=>$(i).setAttribute('aria-pressed',on))}
+ else if(b.id==='fContraste')b.setAttribute('aria-pressed',root.classList.toggle('contraste'))
+ else if(b.id==='fVis')b.setAttribute('aria-pressed',!root.classList.toggle('govbr'))
+ else if(b.id==='fRede'){S.off=!S.off;const foi=!S.off&&sobe();estado();if(foi&&S.aba==='guia'&&(S.t==='fim'||S.t==='lista'))guia(1)}
+});
+const desenha=()=>{const p=S.pts||LIN0;$('dA')?.setAttribute('d',divA(p));['dB','dC'].forEach(k=>$(k)?.setAttribute('d',divD(p)));all('.pt',c=>{const q=p[c.dataset.i];c.setAttribute('transform',`translate(${q[0]} ${q[1]})`)})};
+const move=(i,x,y)=>{if(!S.pts)S.pts=LIN0.map(q=>[...q]);S.pts[i]=[Math.round(Math.max(450,Math.min(1030,x))),Math.round(Math.max(580,Math.min(1160,y)))];desenha()};
+let arr=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('.pt');if(!c)return;e.preventDefault();calar();arr={i:+c.dataset.i,svg:c.ownerSVGElement};try{c.setPointerCapture(e.pointerId)}catch{}});
+document.addEventListener('pointermove',e=>{if(!arr)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(arr.svg.getScreenCTM().inverse());move(arr.i,p.x,p.y)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>arr=null));
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.pt');if(!c)return;const k={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]}[e.key];if(!k)return;e.preventDefault();const q=(S.pts||LIN0)[c.dataset.i];move(+c.dataset.i,q[0]+k[0],q[1]+k[1])});
+document.addEventListener('change',e=>{if(e.target.id==='foto'){calar();fotos.push(...[...e.target.files].map(f=>URL.createObjectURL(f)));guia()}});
+
+/* ---------- resposta falada: número, texto do botão, "sim" ou "não" ---------- */
+const limpa=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const acha=t=>{const w=' '+limpa(t)+' ',o=[...document.querySelectorAll('#guia .op')],tem=x=>w.includes(' '+x+' '),rotulo=e=>limpa(e.querySelector('.tx').firstChild.textContent);
+ const m=o.map(e=>[rotulo(e),e]).sort((a,b)=>b[0].length-a[0].length).find(x=>tem(x[0]));if(m)return m[1];
+ if(tem('original')&&S.t==='aviso')return document.querySelector('[data-vai=original]');if(tem('ajuda'))return document.querySelector('#guia [data-ajuda]');if(tem('voltar'))return $('volta');
+ const i=[['1','um','primeiro','primeira'],['2','dois','segundo','segunda'],['3','tres','terceiro','terceira'],['4','quatro','quarto','quarta']].findIndex(g=>g.some(tem));if(i>=0)return o[i];
+ const c=o.filter(e=>rotulo(e).split(' ').some(p=>p.length>4&&tem(p)));if(c.length===1&&!tem('nao'))return c[0];
+ if(T[S.t]().sn){if(tem('nao')&&(tem('sei')||tem('lembro')))return o[2];if(tem('nao'))return o[1];if(tem('sim'))return o[0]}};
+let botao=null;const solta=()=>{if(botao){botao.classList.remove('on');botao.textContent='Responder falando';botao=null}};
+const ouvir=b=>{if(botao){dita.stop();solta();return}const pr=dita.start();calar();botao=b;b.classList.add('on');b.textContent='Estou ouvindo. Pode falar.';pr?.catch?.(e=>{solta();if(e?.code==='not_granted'){dita=null;micro()}})};
+const entendeu=t=>{const e=acha(t);try{dita.stop()}catch{}solta();if(e)e.click();else diz($('tit'),'Não entendi. Fale o número da resposta ou toque no botão.',true,$('guia'))};
+
+/* ---------- início ---------- */
+const procura=Promise.resolve(window.claude?.use?.('tts')).then(t=>{buscando=false;if(!t)return;tts=t;
+ t.onLine?.(({id})=>{linha=+id;fala_(true);marca(atual[linha]?.el);linha?completa(dig,true):parte(dig)});
+ t.onPosition?.(({ms})=>{if(linha===0&&dig&&!dig.pronto){parte(dig);dig.ouvido=dig.ms=ms;dig.em=performance.now()}});mostraVoz()}).catch(()=>{buscando=false});
+window.claude?.use?.('dictation').then(d=>{if(!d)return;dita=d;d.onFinal(({text})=>{if(botao&&text.trim())entendeu(text)});d.onState(({state})=>{if(state==='idle')solta()});micro()}).catch(()=>{});
+// Endereços: #whatsapp abre a conversa, #sistema abre o sistema, #zap-corrego-sim continua do ponto em que o WhatsApp parou.
+const rota=()=>{const h=location.hash.slice(1),z=h.match(/^zap-(corrego|divisa|documento)(?:-(sim|nao))?$/);if(h==='whatsapp')abreZap();else if(h==='sistema')aba('mir');else if(z){const r=z[2]||'';S.cont={av:z[1],r:r&&CONVERSA.AV[z[1]].r[r][1]?r:''};abreSis()}};
+const start=()=>{aba(S.aba);rota();estado()};
+addEventListener('hashchange',()=>{rota();estado()});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

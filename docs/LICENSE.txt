@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Daiane Oliveira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------
+Créditos de terceiros (não cobertos pela licença MIT acima)
+
+- Fotografia aérea (terra.jpg): Otacílio Paz, OpenAerialMap,
+  licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Imagem modificada: recortada, com falhas retocadas e fundo preenchido.
+  As imagens img/corrego.jpg e img/divisa.jpg são recortes dessa foto, com
+  desenhos por cima. Os limites, avisos e marcações são de exemplo.
+- Imagem da Carol (carol-avatar.jpg): criada com inteligência artificial, no
+  Gemini, do Google, a pedido de Daiane Oliveira, e recortada depois. Não faz
+  parte da licença MIT. O uso dela segue os Termos de Serviço do Google
+  (https://policies.google.com/terms) e a política de uso de IA generativa
+  (https://policies.google.com/terms/generative-ai/use-policy).
+- Fontes Raleway e Atkinson Hyperlegible: Google Fonts, licença SIL Open
+  Font License 1.1.
+- Cores e medidas do visual: Design System gov.br (@govbr-ds/core 3.7.0),
+  licença MIT. Sem marca nem selo oficial.

@@ -1,0 +1,1 @@
+{"name":"carol-whatsapp-teste","version":"1.0.0","private":true,"type":"module","license":"MIT","scripts":{"test":"node --test"},"dependencies":{"@netlify/blobs":"^10.0.0"}}
