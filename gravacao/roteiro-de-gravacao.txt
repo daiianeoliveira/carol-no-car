@@ -175,3 +175,19 @@ Saída e Como funciona
 194. Quase! Esse é o número dois. Tente de novo: toque no número um.
 195. Muito bem! É assim que funciona. E fique tranquilo: nada é enviado antes de o senhor confirmar. (2x)
 196. Um, ver os avisos.
+
+PARTE NOVA (24/12/2026) – Telas do Pronaf, do órgão ambiental e da acessibilidade
+197. Seu Antônio, o senhor está pedindo o Pronaf. Antes, uma coisa importante: o seu sítio tem 3 avisos do CAR em aberto. Ter os avisos resolvidos ajuda a evitar atraso no pedido. Quer resolver agora? (2x)
+198. Seu Antônio, o senhor está pedindo o Pronaf. Antes, uma coisa importante: o seu sítio tem 2 avisos do CAR em aberto. Ter os avisos resolvidos ajuda a evitar atraso no pedido. Quer resolver agora? (2x)
+199. Seu Antônio, o senhor está pedindo o Pronaf. Antes, uma coisa importante: o seu sítio tem um aviso do CAR em aberto. Ter os avisos resolvidos ajuda a evitar atraso no pedido. Quer resolver agora? (2x)
+200. Seu Antônio, o senhor está pedindo o Pronaf. Os avisos do CAR do seu sítio estão respondidos. Pode seguir com o pedido. (2x)
+201. Um, resolver agora.
+202. Dois, depois.
+203. Um, voltar ao início.
+204. Tudo bem. Os avisos continuam na lista, com o prazo de cada um. Se precisar, um técnico ou o sindicato pode ajudar.
+205. Dois, sair.
+206. Isto é o que chega para o técnico do órgão ambiental: a sua resposta, o lugar no mapa e as fotos. Assim fica mais fácil conferir.
+207. Dois, ver o que o órgão recebe.
+208. Estas são as coisas que eu faço para ser fácil de usar, e o que ainda falta testar.
+
+Os quadros com a resposta e com a lista de acessibilidade mudam conforme o que o produtor respondeu. Eles ficam com a voz do celular e não precisam de gravação.

@@ -60,6 +60,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <button id="fLetra" aria-pressed="false">Letra maior</button>
     <button id="fContraste" aria-pressed="false">Mais contraste</button>
     <button data-como>Como funciona</button>
+    <button data-aj="pronaf">Ver o aviso na hora do Pronaf</button>
+    <button data-aj="acess">Acessibilidade</button>
     <button id="fRede" aria-pressed="false">Testar sem internet</button>
     <button id="fVis" aria-pressed="false">Ver o visual anterior</button>
     <button id="nomeA" hidden>Mudar o meu nome</button>
@@ -269,6 +271,8 @@ divisa:{o:"Parte da área declarada coincide com a de outro imóvel inscrito no 
 documento:{o:"Não foi localizado documento comprobatório de propriedade ou posse do imóvel rural. Solicita-se a apresentação do documento até 10 de maio.",e:"Falta um papel que mostre a sua ligação com o sítio. O senhor precisa mandar uma foto dele.",n:'Documento do sítio',p:'Responder até 10 de maio',ini:'documento',f:'Falta no cadastro um papel que mostre a sua ligação com o sítio. O prazo é 10 de maio.',
  d:[['Que documento serve?','Pode ser a escritura, a matrícula ou um contrato. Se o senhor não tem nenhum, um técnico ou o sindicato pode orientar.'],['Mando a foto por aqui?','Não precisa mandar pelo WhatsApp. No sistema, eu mostro o lugar certo para colocar a foto.']]}};
 const ORDEM=Object.keys(A),NUM=['um','dois','três','quatro'];
+// O que vai para o órgão ambiental: guardado na hora do envio.
+const REG={};
 const ETAPAS=['O aviso chegou','O senhor responde','O órgão ambiental confere','Resolvido'];
 // Em que passo o aviso está. Respondido: passo 3. Guardado sem internet ou esperando ajuda: passo 2.
 const passos=st=>{const p=st==='resolvido'?5:st==='respondido'?3:2,x=st==='ajuda'?'Esperando ajuda':st==='respondido'?'':st==='responder'?'Falta a sua resposta':'Falta a internet voltar';return`<ol class="etapas" data-ler="São quatro passos. Este aviso está ${p===5?'resolvido':'no passo '+(p===3?'três':'dois')}.">${ETAPAS.map((t,i)=>`<li class="${i+1<p?'ok':i+1===p?'ja':''}"${i+1===p?' aria-current="step"':''}><span>${t}${i+1<p?'<small>Feito</small>':i+1===p?`<small>${x||'Está aqui agora'}</small>`:''}</span></li>`).join('')}</ol>`};
@@ -287,6 +291,11 @@ let S={v:7,off:false,ensinou:false,aba:'cel',z:Z0(),cont:null,veio:'',jaDisse:fa
 const limpaFotos=()=>{fotos.forEach(u=>URL.revokeObjectURL(u));fotos=[]};
 // Exemplo: até 1 módulo fiscal, 14 ha. O riacho da foto foi medido na imagem: 120 m no trecho marcado (0,157 m por ponto).
 // Lei 12.651/2012: 5 m por lado (art. 61-A), teto de 10% da área (art. 61-B); sem uso antes de 22/07/2008, 30 m (art. 4º).
+const resumo=()=>{if(S.t==='ajuda')return null;const av=S.av;let r;
+ if(av==='corrego'){const c=conta();r=S.t==='diferente'?(S.corrego==='nao'?'Diz que o córrego não passa no risco azul.':'Não concorda com a faixa de mata.')+' Mandou foto do lugar.':`Concorda: a mata volta em ${c.f} metros de cada lado do córrego, cerca de ${br(c.m2)} metros quadrados.`+(S.antes==='sim'?' Disse que já tinha roça ou pasto ali antes de 22/07/2008.':S.antes==='nao'?' Disse que não tinha roça nem pasto ali antes de 22/07/2008.':'')}
+ else if(av==='divisa')r=S.t==='prova'?'Diz que a divisa está certa. Mandou foto da cerca ou do marco.':S.pts?'Diz que a divisa está errada e marcou no mapa onde fica a cerca.':'Diz que a divisa está errada e pede para acertarem o desenho.';
+ else r='Mandou foto do documento do sítio.';
+ return{r,fotos:fotos.length,quando:new Date().toLocaleDateString('pt-BR'),off:S.off,pts:S.pts}};
 const RIO=120,conta=()=>{const e=S.antes==='sim',f=e?5:30,b=RIO*f*2;return{e,f,m2:e?Math.min(b,14000):b}};
 const TRACO='M1123 1107C1128 1110 1139 1122 1153 1125C1167 1128 1190 1125 1207 1125C1224 1125 1242 1128 1255 1124C1268 1120 1279 1110 1282 1098C1285 1086 1278 1066 1273 1053C1268 1040 1262 1030 1253 1020C1244 1010 1227 1004 1220 995C1213 986 1207 975 1210 965C1213 955 1229 943 1240 933C1251 923 1268 916 1278 905C1288 894 1291 879 1300 867C1309 855 1320 845 1333 833C1346 821 1375 809 1378 795C1381 781 1364 760 1353 747C1342 734 1324 730 1313 718C1302 706 1295 687 1287 673C1279 659 1270 642 1267 636';
 const TUDO=[-23,0,1960],VISTA={corrego:[950,600,560],divisa:[452,560,560]},ALVO={corrego:[1255,880],divisa:[715,840]};
@@ -344,7 +353,18 @@ corrige:()=>({n:2,t:'Posso pedir para acertarem a divisa?',v:(S.pts?'Então eu p
 documento:()=>({n:1,mic:1,sn:1,t:'Tem escritura, matrícula ou contrato do sítio?',v:A.documento.f+' O documento pode ser a escritura, a matrícula ou um contrato do sítio. O senhor tem algum desses em casa?',h:tresOp('documento',['Tenho','Se tem, toque no número um.'],['Não tenho','Se não tem, toque no dois.'],['Não sei','E se não sabe qual é, toque no três.'])+mais()}),
 papel:()=>({n:2,t:'Tire uma foto do papel, num lugar claro.',v:'Que bom! Coloque o papel em um lugar claro e tire uma foto. Depois, é só enviar.',h:camera('Demonstração: use um papel qualquer, não um documento de verdade.')}),
 ajuda:()=>({n:3,t:'Posso mostrar este aviso a um técnico?',v:(S.resp==='duvida'?'Tudo bem, não tem problema. ':'')+'Um técnico ou o sindicato pode ajudar o senhor. Posso mostrar este aviso para eles?',h:sim('Sim, pode mostrar')}),
-fim:()=>{const g=S.feitos[S.av]||'ajuda';return{n:3,fim:1,t:g.startsWith('guardado')?'Resposta guardada no celular. Eu envio quando a internet voltar.':g==='ajuda'?'Pronto! Eu aviso quando alguém puder ajudar.':g==='resolvido'?'Este aviso está resolvido.':'Pronto! Agora é a vez do órgão ambiental. Eu aviso quando tiver novidade.',h:(S.av?passos(g):'')+ops(op('data-lista','Ver outros avisos','Para ver os outros avisos, toque no número um.'),op('data-wa','Acompanhar no WhatsApp'),op('data-zero','Começar de novo','Para começar tudo de novo, toque no dois.'))}}};
+pronaf:()=>{const f=ORDEM.filter(k=>!S.feitos[k]||S.feitos[k].endsWith('ajuda')),q=f.length>1?`${f.length} avisos`:'um aviso';return{n:0,mic:1,aju:1,
+ t:f.length?`Antes do Pronaf: o seu sítio tem ${q} do CAR em aberto.`:'Os avisos do CAR do seu sítio estão respondidos.',
+ v:f.length?`Seu Antônio, o senhor está pedindo o Pronaf. Antes, uma coisa importante: o seu sítio tem ${q} do CAR em aberto. Ter os avisos resolvidos ajuda a evitar atraso no pedido. Quer resolver agora?`:'Seu Antônio, o senhor está pedindo o Pronaf. Os avisos do CAR do seu sítio estão respondidos. Pode seguir com o pedido.',
+ h:(f.length?`<div class="papel" data-ler="${f.map(k=>A[k].n+', '+(S.feitos[k]?'esperando ajuda':A[k].p.toLowerCase())).join('. ')}."><b>Avisos em aberto</b>${f.map(k=>`<p>${A[k].n}. ${S.feitos[k]?'Esperando ajuda':A[k].p}.</p>`).join('')}</div>`+ops(op('data-lista','Resolver agora'),op('data-vai="pronaf2"','Depois')):ops(op('data-cel','Voltar ao início')))+'<p class="s">Demonstração: no sistema real, este lembrete apareceria quando o produtor busca o Pronaf ou o seguro rural, ou emite nota. Nada é enviado ao banco.</p>'}},
+pronaf2:()=>({n:0,t:'Tudo bem. Os avisos continuam na lista.',v:'Tudo bem. Os avisos continuam na lista, com o prazo de cada um. Se precisar, um técnico ou o sindicato pode ajudar.',h:ops(op('data-lista','Ver os avisos'),op('data-cel','Sair'))}),
+orgao:()=>{const R=REG[S.av]||{},p0=S.pts;S.pts=R.pts||null;const L=[['Imóvel','Sítio Água Clara'],['Aviso',A[S.av].n],['Resposta',R.r||'Sem resposta'],['Fotos',R.fotos?`${R.fotos} foto${R.fotos>1?'s':''}`:'Nenhuma'],['Quem respondeu',`${GOV}, pela conta gov.br, com permissão`],['Data',R.quando||''],['Situação',R.off?'Guardado no celular, sai quando o sinal voltar':'Esperando a conferência do órgão ambiental']];
+ const m=foto(S.av,{ler:'O lugar do aviso, marcado no mapa.'});S.pts=p0;
+ return{n:0,t:'Isto é o que chega para o órgão ambiental.',v:'Isto é o que chega para o técnico do órgão ambiental: a sua resposta, o lugar no mapa e as fotos. Assim fica mais fácil conferir.',
+ h:`<div class="papel" data-ler="${L.map(([a,b])=>a+': '+b).join('. ')}"><b>Resposta ao aviso do CAR</b>${L.map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('')}</div>${m}<p class="s">Demonstração: nada é enviado. No sistema real, isto chegaria ao órgão ambiental pelo Sicar, junto com o cadastro.</p>`+ops(op('data-lista','Ver outros avisos'))}},
+acess:()=>({n:0,t:'Como eu tento ser fácil de usar.',v:'Estas são as coisas que eu faço para ser fácil de usar, e o que ainda falta testar.',
+ h:[['O que a Carol já faz',['Lê em voz alta a tela inteira e as opções, com borda laranja no que está lendo.','Tudo o que a Carol fala também aparece escrito.','Uma pergunta por tela, com botões grandes e numerados.','Letra maior, mais contraste e fala mais devagar, nos Ajustes.','Modo rápido, sem voz, para quem prefere ler.','Resposta falando, quando o celular permite.','Uso pelo teclado, com foco bem visível. Os pontos da divisa se movem com as setas.','Menos movimento na tela para quem pede isso no celular.','O aviso original sempre perto da explicação simples.','A resposta fica guardada quando o sinal cai. Nesta demonstração, isso é simulado.']],['O que ainda falta testar',['Avaliação completa no eMAG e na WCAG 2.2, nível AA, feita por especialista.','Teste com o leitor de tela do Android, o TalkBack.','Teste com pessoas com deficiência visual, auditiva, motora e intelectual.','Vídeos em Libras para quem é surdo.']]].map(([b,L])=>`<div class="papel" data-ler="${b}. ${L.join(' ')}"><b>${b}</b>${L.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')+ops(op('data-lista','Ver os avisos'))}),
+fim:()=>{const g=S.feitos[S.av]||'ajuda';return{n:3,fim:1,t:g.startsWith('guardado')?'Resposta guardada no celular. Eu envio quando a internet voltar.':g==='ajuda'?'Pronto! Eu aviso quando alguém puder ajudar.':g==='resolvido'?'Este aviso está resolvido.':'Pronto! Agora é a vez do órgão ambiental. Eu aviso quando tiver novidade.',h:(S.av?passos(g):'')+ops(op('data-lista','Ver outros avisos','Para ver os outros avisos, toque no número um.'),...(REG[S.av]?[op('data-vai="orgao"','Ver o que o órgão recebe')]:[]),op('data-wa','Acompanhar no WhatsApp'),op('data-zero','Começar de novo','Para começar tudo de novo, toque no dois.'))}}};
 
 /* ---------- telas ---------- */
 const aba=n=>{S.aba=n;all('.col',c=>c.classList.toggle('on',c.id===n));$('topoT').textContent=n==='cel'?'Avisos do CAR':n==='wa'?'WhatsApp simulado':'Meu Imóvel Rural';$('topoP').textContent=n==='wa'?'Demonstração, nada é enviado':'Demonstração, não é oficial'};
@@ -359,7 +379,7 @@ const continua=()=>{const{av,r}=S.cont;S.cont=null;Object.assign(S,ZERO(),{av,hi
  else if(r){S.veio=CONVERSA.AV[av].r[r][1];if(av==='corrego'){S.antes=r;S.jaDisse=true}else{S.hist.push(av);S[av]=r;S.t={divisa:{sim:'prova',nao:'mexe'},documento:{sim:'papel'}}[av][r]}}
  limpaFotos();guia(1)};
 const lista=dir=>{if(dir&&NOME.ok&&S.cont)return continua();S.veio='';S.jaDisse=false;Object.assign(S,ZERO(),!NOME.ok?{t:'nome',hist:[]}:{t:'lista'});const pr=ORDEM.find(k=>!S.feitos[k]);if(dir&&NOME.ok&&pr&&!Object.keys(S.feitos).length)Object.assign(S,{av:pr,t:A[pr].ini,hist:['lista']});limpaFotos();vista='depois';guia(1)};
-const zera=()=>{limpaFotos();['carol-aceite','carol-gov','carol-nome','carol-trato'].forEach(k=>guarda(k,''));NOME={n:'Antônio',t:'Seu',ok:false};S={...S,z:Z0(),cont:null,veio:'',jaDisse:false,feitos:{},aceite:false,gov:false,...ZERO()};$('chat').textContent=''};
+const zera=()=>{limpaFotos();for(const k in REG)delete REG[k];['carol-aceite','carol-gov','carol-nome','carol-trato'].forEach(k=>guarda(k,''));NOME={n:'Antônio',t:'Seu',ok:false};S={...S,z:Z0(),cont:null,veio:'',jaDisse:false,feitos:{},aceite:false,gov:false,...ZERO()};$('chat').textContent=''};
 const ajustes=v=>{$('aj').hidden=!v;$('bAj').setAttribute('aria-expanded',v);if(v)mostraVoz();$('bAj').textContent=v?'Fechar':'Ajustes'};
 const estado=()=>{$('entra').hidden=S.gov;$('abre').hidden=!S.gov;$('dono').hidden=!S.gov;$('noti').hidden=!S.gov;$('zap').hidden=!S.gov;{const pr=ORDEM.find(k=>!S.feitos[k]);$('notiTx').textContent=pr?`${A[pr].n}. ${A[pr].p}.`:'Todos os avisos foram vistos.';const n=pr?`${A[pr].n}. ${A[pr].p}.`:'';$('zapTx').textContent=g(pr?'Seu Antônio, chegou um aviso do CAR do seu sítio. Toque para conversar com a Carol.':'Seu Antônio, eu aviso aqui quando tiver novidade.');$('celT').textContent=$('celT').dataset.ler=pr?'Chegou um aviso do CAR':'Todos os avisos foram vistos';$('celP').textContent=$('celP').dataset.ler=pr?'É o mesmo aviso nos dois lugares. Onde quer abrir?':'Onde quer acompanhar?';$('celZ').textContent=pr?'Carol do CAR: chegou um aviso do seu sítio.':'Carol do CAR: eu aviso quando tiver novidade.';$('celM').textContent=n||'Acompanhar os avisos.'}
  {const c=S.cont;$('segue').hidden=!c;if(c)$('segue').textContent=`Do WhatsApp: ${A[c.av].n}. ${S.gov?'':'Entre e '}${S.gov?'C':'c'}ontinue de onde parou.`;$('abreT').textContent=c?'Vamos continuar de onde paramos':'A Carol tem avisos sobre o seu sítio';if(c){$('noti').hidden=$('zap').hidden=true}}
@@ -399,6 +419,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='abre'){if(synth&&window.claude?.use){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}lista(1)}
  else if(b.id==='bAj')ajustes($('aj').hidden)
  else if('como' in d){ajustes(false);S.t='como2';S.quase=false;S.hist=['lista'];guia(1)}
+ else if(d.aj){ajustes(false);calar();Object.assign(S,ZERO(),{hist:['lista'],t:d.aj});guia(1)}
  else if('lista' in d)lista()
  else if('quase' in d){S.quase=true;guia(1)}
  else if(d.av){Object.assign(S,ZERO(),{av:d.av,hist:['lista'],t:A[d.av].ini});if(S.feitos[d.av]){S.t='fim'}guia(1)}
@@ -421,7 +442,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('pula' in d){S.pts=null;S.resp='duvida';vai('ajuda')}
  else if('aceita' in d){S.aceite=true;guarda('carol-aceite','1');lista()}
  else if(d.k){const k=d.k,v=d.v;S[k]=v;S.ensinou=true;if(v==='naosei'||k==='documento'&&v==='nao'){S.resp='duvida';vai('ajuda')}else if(k==='corrego'&&v==='sim'&&S.jaDisse){S.jaDisse=false;S.hist.push('corrego');S.t='antes';vai('muda')}else vai({corrego:{sim:'antes',nao:'diferente'},antes:{sim:'muda',nao:'muda'},divisa:{sim:'prova',nao:'mexe'},documento:{sim:'papel'}}[k][v])}
- else if('envia' in d){if(S.t!=='ajuda')S.resp='enviado';if(S.av)S.feitos[S.av]=(S.off?'guardado':'')+(S.t==='ajuda'?(S.off?'-':'')+'ajuda':S.off?'':'respondido');vai('fim')}
+ else if('envia' in d){if(S.av){const z=resumo();if(z)REG[S.av]=z;else delete REG[S.av]}if(S.t!=='ajuda')S.resp='enviado';if(S.av)S.feitos[S.av]=(S.off?'guardado':'')+(S.t==='ajuda'?(S.off?'-':'')+'ajuda':S.off?'':'respondido');vai('fim')}
  else if('zero' in d){calar();ajustes(false);zera();aba('cel');scrollTo(0,0);estado()}
  else if(b.id==='volta'){S.t=S.hist.pop()||'lista';S.resp='';S.t==='lista'?lista():guia(1)}
  else if(d.voz==='ler'){const x=T[S.t]();x.t=g(x.t);if(x.v)x.v=g(x.v);falaTela(x,true)}
