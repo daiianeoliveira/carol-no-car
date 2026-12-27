@@ -63,12 +63,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <button data-aj="pronaf">Ver o aviso na hora do Pronaf</button>
     <button data-aj="acess">Acessibilidade</button>
     <button id="fRede" aria-pressed="false">Testar sem internet</button>
-    <button id="fVis" aria-pressed="false">Ver o visual anterior</button>
     <button id="nomeA" hidden>Mudar o meu nome</button>
     <button id="tira" hidden>Sair do gov.br neste celular</button>
     <button data-zero>Começar a demonstração de novo</button>
     <p id="qual"></p>
     <p>A Carol usa o desenho do sítio, os avisos e as suas respostas, só para explicar os avisos. Ela nunca pede senha nem pagamento.</p>
+    <p>Imagem da Carol: feita com inteligência artificial, no Gemini, do Google.</p>
     <p>Imagem aérea: Otacílio Paz, via OpenAerialMap, licença CC BY 4.0. Voz gravada com o modelo aberto Kokoro (Apache 2.0). Foto cortada e retocada nas falhas. O lugar é real; os avisos, os nomes e os limites são exemplos.</p>
     <p>Projeto para o InovaCAR, ainda não ligado ao Sicar nem ao WhatsApp. As respostas não são enviadas. O visual segue as cores e os botões do Design System gov.br, sem marca oficial.</p>
   </div>
@@ -97,6 +97,7 @@ html{scroll-padding:150px 0 24px}#guia .faixa{position:sticky;top:0;z-index:4}.f
     <button class="chega g" data-sis data-ler="Dois, abrir o Meu Imóvel Rural."><i>2</i><b>Meu Imóvel Rural</b><span id="celM"></span><u>Abrir o sistema</u></button>
     <button class="b o ic som" data-celler>Ouvir</button>
     <p class="s">Simulação: nenhuma mensagem é enviada de verdade.</p>
+    <p class="s">A imagem da Carol foi feita com inteligência artificial (IA).</p>
   </div></div>
 </section>
 <section class="col" id="mir" aria-label="Meu Imóvel Rural">
@@ -454,7 +455,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='troca'){nVoz=(nVoz+1)%(tts?4:doAparelho().length||1);guarda('carol-voz',nVoz);calar(true);dig=null;le([{text:g('Oi, Seu Antônio! Eu sou a Carol. Está me ouvindo bem?')}],vez)}
  else if(b.id==='fLetra'||b.id==='fLetra2'){const on=root.classList.toggle('grande');['fLetra','fLetra2'].forEach(i=>$(i).setAttribute('aria-pressed',on))}
  else if(b.id==='fContraste')b.setAttribute('aria-pressed',root.classList.toggle('contraste'))
- else if(b.id==='fVis')b.setAttribute('aria-pressed',!root.classList.toggle('govbr'))
  else if(b.id==='fRede'){S.off=!S.off;const foi=!S.off&&sobe();estado();if(foi&&S.aba==='guia'&&(S.t==='fim'||S.t==='lista'))guia(1)}
 });
 const desenha=()=>{const p=S.pts||LIN0;$('dA')?.setAttribute('d',divA(p));['dB','dC'].forEach(k=>$(k)?.setAttribute('d',divD(p)));all('.pt',c=>{const q=p[c.dataset.i];c.setAttribute('transform',`translate(${q[0]} ${q[1]})`)})};
